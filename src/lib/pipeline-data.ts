@@ -125,6 +125,7 @@ const T = {
   vite:        { name: "Vite",           mono: "VI", img: "/tech/vite.svg",           color: "#BD34FE" },
 
   terraform:   { name: "Terraform",      icon: SiTerraform,      color: "#7B42BC" },
+  terragrunt:  { name: "Terragrunt",     mono: "TG", img: "/tech/terragrunt.svg",   color: "#B068E9" },
   ansible:     { name: "Ansible",        icon: SiAnsible,        color: "#EE0000" },
   spacelift:   { name: "Spacelift",      mono: "SP", img: "/tech/spacelift.svg",    color: "#7C47FC" },
   pulumi:      { name: "Pulumi",         icon: SiPulumi,         color: "#8A3391" },
@@ -302,7 +303,7 @@ export const PIPELINE_STAGES: PipelineStage[] = [
   },
   {
     id: "infrastructure", name: "Infrastructure as Code", short: "Cloud resources & provisioning",
-    icon: Layers, tools: [T.terraform, T.ansible, T.spacelift, T.pulumi],
+    icon: Layers, tools: [T.terraform, T.terragrunt, T.ansible, T.spacelift, T.pulumi],
     categories: ["Infrastructure", "Cloud"],
     description: "Author declarative cloud infrastructure, network topologies, and configuration management as versioned code.",
     input: "Terraform / OpenTofu modules, Ansible playbooks, VPC & cluster definitions",

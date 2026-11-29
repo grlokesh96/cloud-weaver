@@ -27,16 +27,24 @@ describe("requested pipeline additions", () => {
       "Build", "Infrastructure as Code", "IaC Security",
     ]);
     assert.deepEqual(PIPELINE_STAGES[10]?.tools.map(tool => tool.name), [
-      "Terraform", "Ansible", "Spacelift", "Pulumi",
+      "Terraform", "Terragrunt", "Ansible", "Spacelift", "Pulumi",
     ]);
   });
 
   test("includes Spacelift after Ansible with its local logo", () => {
     const stage = PIPELINE_STAGES.find(item => item.id === "infrastructure");
     const placements = stage?.tools.map(tool => tool.name) ?? [];
-    assert.deepEqual(placements, ["Terraform", "Ansible", "Spacelift", "Pulumi"]);
+    assert.deepEqual(placements, ["Terraform", "Terragrunt", "Ansible", "Spacelift", "Pulumi"]);
     const logo = stage?.tools.find(tool => tool.name === "Spacelift")?.img;
     assert.equal(logo, "/tech/spacelift.svg");
+  });
+
+  test("includes Terragrunt immediately after Terraform with its local logo", () => {
+    const stage = PIPELINE_STAGES.find(item => item.id === "infrastructure");
+    const names = stage?.tools.map(tool => tool.name) ?? [];
+    assert.equal(names.indexOf("Terragrunt"), names.indexOf("Terraform") + 1);
+    const logo = stage?.tools.find(tool => tool.name === "Terragrunt")?.img;
+    assert.equal(logo, "/tech/terragrunt.svg");
   });
 
   test("includes the new stage in Infrastructure and Cloud filters", () => {
