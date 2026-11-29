@@ -1,11 +1,12 @@
 import type { IconType } from "react-icons";
+import cloudFormationLogo from "../../public/tech/aws-cloudformation.png.asset.json";
 import {
   SiGithub, SiGitlab, SiBitbucket, SiGithubactions, SiJenkins, SiCircleci,
   SiNodedotjs, SiNpm, SiYarn, SiPnpm, SiApachemaven, SiGradle, SiPython, SiGo,
   SiComposer, SiNuget, SiBazel, SiGnu, SiRust,
   SiEslint, SiPodman, SiSonarqubeserver, SiSonar, SiSnyk, SiOwasp, SiDependabot, SiRenovate, SiPrettier,
   SiApachejmeter, SiJest, SiPostman, SiDocker, SiTerraform, SiHelm, SiArgo,
-  SiKubernetes, SiJfrog, SiTrivy, SiSpdx, SiHashicorp,
+  SiKubernetes, SiJfrog, SiTrivy, SiSpdx, SiHashicorp, SiOpentofu, SiAnsible, SiPulumi,
   SiPrometheus, SiGrafana, SiOpentelemetry, SiDatadog, SiFluentbit,
   SiDash0,
   SiPagerduty, SiJira, SiPortswigger, SiZap, SiFalco, SiAqua,
@@ -21,7 +22,7 @@ import {
   GitCommit, GitBranch, PlayCircle, Package, KeyRound, Sparkles,
   ShieldCheck, Boxes, FlaskConical, Hammer, FileCode2, Container,
   FileText, PenLine, Archive, GitMerge, Scale, Rocket, Bug,
-  Radar, Activity, Bell, CircleDollarSign, Bot,
+  Radar, Activity, Bell, CircleDollarSign, Bot, Layers,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -125,6 +126,10 @@ const T = {
   vite:        { name: "Vite",           mono: "VI", img: "/tech/vite.svg",           color: "#BD34FE" },
 
   terraform:   { name: "Terraform",      icon: SiTerraform,      color: "#7B42BC" },
+  opentofu:    { name: "OpenTofu",       icon: SiOpentofu,       color: "#FFDA63" },
+  ansible:     { name: "Ansible",        icon: SiAnsible,        color: "#EE0000" },
+  pulumi:      { name: "Pulumi",         icon: SiPulumi,         color: "#8A3391" },
+  cloudformation: { name: "CloudFormation", img: cloudFormationLogo.url, color: "#FF9900" },
   checkov:     { name: "Checkov",        mono: "CK", icon: SiPaloaltonetworks, color: "#FA582D" },
   tfsec:       { name: "tfsec",          mono: "TS", img: "/tech/tfsec.png", color: "#00A98F" },
   terrascan:   { name: "Terrascan",      mono: "TC", img: "/tech/terrascan.png", color: "#00B0FF" },
@@ -296,6 +301,21 @@ export const PIPELINE_STAGES: PipelineStage[] = [
     input: "Source + deps", output: "JAR / bundle / OCI image",
     bestPractices: ["Reproducible builds", "Multi-stage Dockerfiles", "SLSA provenance"],
     commands: ["docker buildx build --sbom=true --provenance=true ."],
+  },
+  {
+    id: "infrastructure", name: "Infrastructure as Code", short: "Cloud resources & provisioning",
+    icon: Layers, tools: [T.terraform, T.opentofu, T.ansible, T.pulumi, T.cloudformation],
+    categories: ["Infrastructure", "Cloud"],
+    description: "Author declarative cloud infrastructure, network topologies, and configuration management as versioned code.",
+    input: "Terraform / OpenTofu modules, Ansible playbooks, VPC & cluster definitions",
+    output: "Versioned IaC plans, cloud resource states, provisioned network & compute topologies",
+    bestPractices: [
+      "Modular, reusable IaC blueprints across environments",
+      "Remote state locking via S3 and DynamoDB backend",
+      "Zero manual cloud console configuration (GitOps-driven IaC)",
+      "Automated drift detection on scheduled runs",
+    ],
+    commands: ["terraform init && terraform plan", "tofu plan -out=tfplan", "ansible-playbook -i inventory site.yml --check"],
   },
   {
     id: "iac", name: "IaC Security", short: "Terraform policy scan",

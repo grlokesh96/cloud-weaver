@@ -17,13 +17,30 @@ describe("requested pipeline additions", () => {
     assert.equal(logo, "/tech/google-artifact-registry.svg");
   });
 
-  test("has 24 stages with unique identifiers", () => {
-    assert.equal(PIPELINE_STAGES.length, 24);
-    assert.equal(new Set(PIPELINE_STAGES.map(stage => stage.id)).size, 24);
+  test("has 25 stages with unique identifiers", () => {
+    assert.equal(PIPELINE_STAGES.length, 25);
+    assert.equal(new Set(PIPELINE_STAGES.map(stage => stage.id)).size, 25);
+  });
+
+  test("places Infrastructure as Code at stage 11 after Build and before IaC Security", () => {
+    assert.deepEqual(PIPELINE_STAGES.slice(9, 12).map(stage => stage.name), [
+      "Build", "Infrastructure as Code", "IaC Security",
+    ]);
+    assert.deepEqual(PIPELINE_STAGES[10]?.tools.map(tool => tool.name), [
+      "Terraform", "OpenTofu", "Ansible", "Pulumi", "CloudFormation",
+    ]);
+  });
+
+  test("includes the new stage in Infrastructure and Cloud filters", () => {
+    assert.deepEqual(PIPELINE_STAGES[10]?.categories, ["Infrastructure", "Cloud"]);
+    assert.deepEqual(PIPELINE_STAGES.filter(stage => stage.categories.includes("Infrastructure")).map(stage => stage.name), [
+      "Infrastructure as Code", "IaC Security", "FinOps & Cost Estimation",
+    ]);
+    assert.equal(PIPELINE_STAGES.filter(stage => stage.categories.includes("Cloud")).length, 5);
   });
 
   test("places FinOps immediately after IaC Security and before Container Security", () => {
-    assert.deepEqual(PIPELINE_STAGES.slice(10, 13).map(stage => stage.name), [
+    assert.deepEqual(PIPELINE_STAGES.slice(11, 14).map(stage => stage.name), [
       "IaC Security", "FinOps & Cost Estimation", "Container Security",
     ]);
     const stage = PIPELINE_STAGES.find(item => item.id === "finops");

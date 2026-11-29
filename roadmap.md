@@ -22,6 +22,6 @@
 
 ## Infrastructure as Code
 
-- [ ] Add the requested stage after Build with five recognizable tool logos.
-- [ ] Update ordering and category tests for 25 stages.
-- [ ] Verify filters, logos, detail drawer, density, and simulation on desktop and mobile.
+- [x] Add the requested stage after Build with five recognizable tool logos.
+- [x] Update ordering and category tests for 25 stages.
+- [x] Verify filters, logos, detail drawer, density, and simulation on desktop and mobile.
