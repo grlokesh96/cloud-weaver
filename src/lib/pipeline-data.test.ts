@@ -27,8 +27,16 @@ describe("requested pipeline additions", () => {
       "Build", "Infrastructure as Code", "IaC Security",
     ]);
     assert.deepEqual(PIPELINE_STAGES[10]?.tools.map(tool => tool.name), [
-      "Terraform", "OpenTofu", "Ansible", "Pulumi", "CloudFormation",
+      "Terraform", "Ansible", "Spacelift", "Pulumi",
     ]);
+  });
+
+  test("includes Spacelift after Ansible with its local logo", () => {
+    const stage = PIPELINE_STAGES.find(item => item.id === "infrastructure");
+    const placements = stage?.tools.map(tool => tool.name) ?? [];
+    assert.deepEqual(placements, ["Terraform", "Ansible", "Spacelift", "Pulumi"]);
+    const logo = stage?.tools.find(tool => tool.name === "Spacelift")?.img;
+    assert.equal(logo, "/tech/spacelift.svg");
   });
 
   test("includes the new stage in Infrastructure and Cloud filters", () => {

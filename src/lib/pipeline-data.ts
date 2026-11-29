@@ -1,12 +1,11 @@
 import type { IconType } from "react-icons";
-import cloudFormationLogo from "../../public/tech/aws-cloudformation.png.asset.json";
 import {
   SiGithub, SiGitlab, SiBitbucket, SiGithubactions, SiJenkins, SiCircleci,
   SiNodedotjs, SiNpm, SiYarn, SiPnpm, SiApachemaven, SiGradle, SiPython, SiGo,
   SiComposer, SiNuget, SiBazel, SiGnu, SiRust,
   SiEslint, SiPodman, SiSonarqubeserver, SiSonar, SiSnyk, SiOwasp, SiDependabot, SiRenovate, SiPrettier,
   SiApachejmeter, SiJest, SiPostman, SiDocker, SiTerraform, SiHelm, SiArgo,
-  SiKubernetes, SiJfrog, SiTrivy, SiSpdx, SiHashicorp, SiOpentofu, SiAnsible, SiPulumi,
+  SiKubernetes, SiJfrog, SiTrivy, SiSpdx, SiHashicorp, SiAnsible, SiPulumi,
   SiPrometheus, SiGrafana, SiOpentelemetry, SiDatadog, SiFluentbit,
   SiDash0,
   SiPagerduty, SiJira, SiPortswigger, SiZap, SiFalco, SiAqua,
@@ -126,10 +125,9 @@ const T = {
   vite:        { name: "Vite",           mono: "VI", img: "/tech/vite.svg",           color: "#BD34FE" },
 
   terraform:   { name: "Terraform",      icon: SiTerraform,      color: "#7B42BC" },
-  opentofu:    { name: "OpenTofu",       icon: SiOpentofu,       color: "#FFDA63" },
   ansible:     { name: "Ansible",        icon: SiAnsible,        color: "#EE0000" },
+  spacelift:   { name: "Spacelift",      mono: "SP", img: "/tech/spacelift.svg",    color: "#7C47FC" },
   pulumi:      { name: "Pulumi",         icon: SiPulumi,         color: "#8A3391" },
-  cloudformation: { name: "CloudFormation", img: cloudFormationLogo.url, color: "#FF9900" },
   checkov:     { name: "Checkov",        mono: "CK", icon: SiPaloaltonetworks, color: "#FA582D" },
   tfsec:       { name: "tfsec",          mono: "TS", img: "/tech/tfsec.png", color: "#00A98F" },
   terrascan:   { name: "Terrascan",      mono: "TC", img: "/tech/terrascan.png", color: "#00B0FF" },
@@ -304,7 +302,7 @@ export const PIPELINE_STAGES: PipelineStage[] = [
   },
   {
     id: "infrastructure", name: "Infrastructure as Code", short: "Cloud resources & provisioning",
-    icon: Layers, tools: [T.terraform, T.opentofu, T.ansible, T.pulumi, T.cloudformation],
+    icon: Layers, tools: [T.terraform, T.ansible, T.spacelift, T.pulumi],
     categories: ["Infrastructure", "Cloud"],
     description: "Author declarative cloud infrastructure, network topologies, and configuration management as versioned code.",
     input: "Terraform / OpenTofu modules, Ansible playbooks, VPC & cluster definitions",

@@ -25,3 +25,8 @@
 - [x] Add the requested stage after Build with five recognizable tool logos.
 - [x] Update ordering and category tests for 25 stages.
 - [x] Verify filters, logos, detail drawer, density, and simulation on desktop and mobile.
+## Spacelift in Infrastructure as Code
+
+- [x] Add Spacelift after Ansible with its official mascot mark stored at public/tech/spacelift.svg.
+- [x] Remove the OpenTofu and CloudFormation tiles and their unused presets.
+- [x] Update and run the pipeline test; verify tiles, drawer, and layout on desktop and mobile.
