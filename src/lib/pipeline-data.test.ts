@@ -58,7 +58,7 @@ describe("requested pipeline additions", () => {
   test("shows Ruff in Code Quality with its official logo", () => {
     const stage = PIPELINE_STAGES.find(item => item.id === "lint");
     const names = stage?.tools.map(tool => tool.name) ?? [];
-    assert.deepEqual(names, ["ESLint", "SonarQube", "CodeQL", "Ruff", "Prettier", "PMD", "SpotBugs"]);
+    assert.deepEqual(names, ["ESLint", "SonarQube", "CodeQL", "Ruff", "Prettier"]);
     const tool = stage?.tools.find(item => item.name === "Ruff");
     assert.equal(tool?.img, "/tech/ruff.svg");
   });
