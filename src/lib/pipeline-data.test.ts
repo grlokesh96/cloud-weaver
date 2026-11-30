@@ -3,6 +3,13 @@ import { strict as assert } from "node:assert";
 import { PIPELINE_STAGES } from "./pipeline-data";
 
 describe("requested pipeline additions", () => {
+  test("shows the three requested image signing tools in Stage 16", () => {
+    const stage = PIPELINE_STAGES[15];
+    assert.equal(stage?.id, "sign");
+    assert.deepEqual(stage?.tools.map(tool => tool.name), ["Cosign (Sigstore)", "Notation", "AWS Signer"]);
+    assert.deepEqual(stage?.tools.map(tool => tool.img), ["/tech/cosign.svg", "/tech/notation.svg", "/tech/aws-signer.svg"]);
+  });
+
   test("shows the requested SBOM tools in Stage 15", () => {
     const stage = PIPELINE_STAGES[14];
     assert.equal(stage?.id, "sbom");
