@@ -3,6 +3,16 @@ import { strict as assert } from "node:assert";
 import { PIPELINE_STAGES } from "./pipeline-data";
 
 describe("requested pipeline additions", () => {
+  test("shows six performance testing tools in Stage 28", () => {
+    const stage = PIPELINE_STAGES[27];
+    assert.equal(stage?.id, "performance");
+    assert.deepEqual(stage?.tools.map(tool => tool.name), ["Grafana k6", "JMeter", "Locust", "Gatling", "Artillery", "BlazeMeter"]);
+    assert.ok(!stage?.tools.some(tool => ["Playwright", "GitHub Actions", "Grafana"].includes(tool.name)));
+    assert.equal(stage?.tools[4]?.img, "/tech/artillery.svg");
+    assert.ok(stage?.tools.every(tool => typeof tool.icon === "function" || Boolean(tool.img)));
+    assert.deepEqual(stage?.commands, ["k6 run --vus 100 --duration 5m load-test.js", "jmeter -n -t test.jmx -l results.jtl"]);
+  });
+
   test("shows the five requested release approval tools in Stage 29", () => {
     const stage = PIPELINE_STAGES[28];
     assert.equal(stage?.id, "release-approval");
