@@ -3,6 +3,20 @@ import { strict as assert } from "node:assert";
 import { PIPELINE_STAGES } from "./pipeline-data";
 
 describe("requested pipeline additions", () => {
+  test("shows all five Secrets & Identity Management logos in Stage 15", () => {
+    const stage = PIPELINE_STAGES[14];
+    assert.equal(stage?.id, "secrets-identity");
+    assert.deepEqual(stage?.tools.map(tool => tool.name), [
+      "HashiCorp Vault", "AWS Secrets Manager", "Azure Key Vault", "External Secrets Operator", "SPIFFE/SPIRE",
+    ]);
+    assert.equal(typeof stage?.tools[0]?.icon, "function");
+    assert.deepEqual(stage?.tools.slice(1).map(tool => tool.img), [
+      "/tech/aws-secrets-manager.svg", "/tech/azure-key-vault.svg",
+      "/tech/external-secrets-operator.svg", "/tech/spiffe.svg",
+    ]);
+    assert.ok(stage?.tools.every(tool => typeof tool.icon === "function" || /^\/tech\/[^/]+\.svg$/.test(tool.img ?? "")));
+  });
+
   test("shows BuildKit and Buildah with local logos in Stage 17", () => {
     const stage = PIPELINE_STAGES.find(item => item.id === "image-build");
     assert.equal(PIPELINE_STAGES[16]?.id, "image-build");
