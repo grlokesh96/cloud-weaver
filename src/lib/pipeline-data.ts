@@ -780,13 +780,139 @@ export const PIPELINE_FILTERS: (StageCategory | "All")[] = [
   "Cloud", "Infrastructure", "GitOps", "Observability",
 ];
 
-export const PIPELINE_STATS = [
-  { label: "Pipeline Success", value: "98.7%", accent: "var(--color-aurora-3)" },
-  { label: "Avg Execution", value: "20m 42s", accent: "var(--color-aurora-1)" },
-  { label: "Critical Vulns", value: "0", accent: "var(--color-aurora-3)" },
-  { label: "High / Med / Low", value: "0 · 2 · 14", accent: "var(--color-aurora-2)" },
-  { label: "Code Coverage", value: "86%", accent: "var(--color-aurora-1)" },
-  { label: "Artifacts Signed", value: "127", accent: "var(--color-aurora-2)" },
-  { label: "Deployments", value: "2.5k+", accent: "var(--color-aurora-3)" },
-  { label: "Pods Running", value: "184", accent: "var(--color-aurora-1)" },
+export type PipelineMetricCategory = "CI/CD" | "Security" | "Supply Chain Security" | "Governance" | "DORA" | "SRE";
+export type PipelineMetricIcon = "CircleCheck" | "Timer" | "ShieldAlert" | "FileCheck" | "Fingerprint" | "ShieldCheck" | "Rocket" | "GitPullRequest" | "History" | "Activity" | "Gauge" | "GitCommitHorizontal";
+export interface PipelineMetric {
+  id: string;
+  label: string;
+  value: string;
+  category: PipelineMetricCategory;
+  icon: PipelineMetricIcon;
+  description: string;
+  futureSource: string;
+  accent: string;
+}
+
+// Demonstration data only. Future telemetry adapters can supply values by metric ID.
+export const PIPELINE_STATS: PipelineMetric[] = [
+  {
+    "id": "pipeline-success",
+    "label": "Pipeline Success",
+    "value": "99.2%",
+    "category": "CI/CD",
+    "icon": "CircleCheck",
+    "description": "Percentage of completed pipeline runs that succeed.",
+    "futureSource": "GitHub Actions",
+    "accent": "var(--color-aurora-1)"
+  },
+  {
+    "id": "execution-time",
+    "label": "Execution Time",
+    "value": "12m 35s",
+    "category": "CI/CD",
+    "icon": "Timer",
+    "description": "Average duration of completed pipeline runs.",
+    "futureSource": "GitHub Actions",
+    "accent": "var(--color-aurora-1)"
+  },
+  {
+    "id": "critical-cves",
+    "label": "Critical CVEs",
+    "value": "0",
+    "category": "Security",
+    "icon": "ShieldAlert",
+    "description": "Number of unresolved critical vulnerabilities within the defined scanning scope.",
+    "futureSource": "Trivy, Snyk",
+    "accent": "var(--color-aurora-3)"
+  },
+  {
+    "id": "sbom-coverage",
+    "label": "SBOM Coverage",
+    "value": "100%",
+    "category": "Supply Chain Security",
+    "icon": "FileCheck",
+    "description": "Percentage of released artifacts with an associated SBOM.",
+    "futureSource": "Syft, Dependency-Track",
+    "accent": "var(--color-aurora-3)"
+  },
+  {
+    "id": "signed-artifacts",
+    "label": "Signed Artifacts",
+    "value": "100%",
+    "category": "Supply Chain Security",
+    "icon": "Fingerprint",
+    "description": "Percentage of released artifacts with verified signatures.",
+    "futureSource": "Cosign",
+    "accent": "var(--color-aurora-3)"
+  },
+  {
+    "id": "policy-compliance",
+    "label": "Policy Compliance",
+    "value": "98.5%",
+    "category": "Governance",
+    "icon": "ShieldCheck",
+    "description": "Percentage of evaluated resources or artifacts passing applicable policy checks.",
+    "futureSource": "Kyverno, OPA Gatekeeper",
+    "accent": "var(--color-aurora-3)"
+  },
+  {
+    "id": "deployment-frequency",
+    "label": "Deployment Frequency",
+    "value": "8/day",
+    "category": "DORA",
+    "icon": "Rocket",
+    "description": "Average number of successful production deployments per day.",
+    "futureSource": "Argo CD",
+    "accent": "var(--color-aurora-2)"
+  },
+  {
+    "id": "change-failure-rate",
+    "label": "Change Failure Rate",
+    "value": "2.1%",
+    "category": "DORA",
+    "icon": "GitPullRequest",
+    "description": "Percentage of production deployments requiring remediation.",
+    "futureSource": "Argo CD, incident records",
+    "accent": "var(--color-aurora-2)"
+  },
+  {
+    "id": "recovery-time",
+    "label": "Failed Deployment Recovery Time",
+    "value": "12 min",
+    "category": "DORA",
+    "icon": "History",
+    "description": "Time required to recover from a failed deployment.",
+    "futureSource": "Argo CD, incident records",
+    "accent": "var(--color-aurora-2)"
+  },
+  {
+    "id": "availability-slo",
+    "label": "Availability SLO",
+    "value": "99.9%",
+    "category": "SRE",
+    "icon": "Activity",
+    "description": "Target service availability within the defined measurement window.",
+    "futureSource": "Prometheus, Grafana",
+    "accent": "var(--color-aurora-1)"
+  },
+  {
+    "id": "error-budget",
+    "label": "Error Budget Remaining",
+    "value": "92%",
+    "category": "SRE",
+    "icon": "Gauge",
+    "description": "Percentage of the allowed error budget remaining.",
+    "futureSource": "Prometheus, Grafana",
+    "accent": "var(--color-aurora-1)"
+  },
+  {
+    "id": "lead-time",
+    "label": "Change Lead Time",
+    "value": "18 min",
+    "category": "DORA",
+    "icon": "GitCommitHorizontal",
+    "description": "Time from code commit to successful production deployment.",
+    "futureSource": "GitHub Actions, Argo CD",
+    "accent": "var(--color-aurora-2)"
+  }
 ];
