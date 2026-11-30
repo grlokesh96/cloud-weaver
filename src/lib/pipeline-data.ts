@@ -6,7 +6,7 @@ import {
   SiEslint, SiPodman, SiSonarqubeserver, SiSonar, SiSnyk, SiOwasp, SiDependabot, SiRenovate, SiPrettier,
   SiApachejmeter, SiJest, SiPostman, SiDocker, SiTerraform, SiHelm, SiArgo,
   SiKubernetes, SiJfrog, SiTrivy, SiSpdx, SiHashicorp, SiAnsible, SiPulumi,
-  SiPrometheus, SiGrafana, SiOpentelemetry, SiDatadog, SiFluentbit,
+  SiPrometheus, SiGrafana, SiOpentelemetry, SiDatadog, SiDynatrace, SiFluentbit,
   SiDash0,
   SiPagerduty, SiJira, SiPortswigger, SiZap, SiFalco, SiAqua, SiVault,
 } from "react-icons/si";
@@ -167,7 +167,7 @@ const T = {
   infracost:   { name: "Infracost", img: "/tech/infracost.svg", color: "#DB44B8" },
   kubecost:    { name: "Kubecost", img: "/tech/kubecost.svg", color: "#2CA66F" },
   opencost:    { name: "OpenCost", img: "/tech/opencost.svg", color: "#00AEEF" },
-  castai:      { name: "CAST AI", img: "/tech/cast-ai.svg", color: "#FFFFFF" },
+  castai:      { name: "CAST AI", mono: "CA", img: "/tech/cast-ai.svg", color: "#6C5CE7" },
 
   trivy:       { name: "Trivy",          icon: SiTrivy,          color: "#5B8CFF" },
   grype:       { name: "Grype",          mono: "GR", img: "/tech/grype.png", color: "#FF6A00" },
@@ -226,6 +226,8 @@ const T = {
   loki:        { name: "Grafana Loki",   mono: "GL", img: "/tech/grafana-loki.svg",       color: "#F15B2B" },
   otel:        { name: "OpenTelemetry",  icon: SiOpentelemetry,  color: "#F5A800" },
   jaeger:      { name: "Jaeger",         mono: "JG", img: "/tech/jaeger.svg",             color: "#67CFE3" },
+  dynatrace: { name: "Dynatrace", icon: SiDynatrace, color: "#1496FF" },
+  holmesgpt: { name: "HolmesGPT", mono: "HG", img: "/tech/holmesgpt.svg", color: "#2BBFB2" },
   datadog:     { name: "Datadog",        icon: SiDatadog,        color: "#A57BE0" },
   dash0:       { name: "Dash0",          icon: SiDash0,          color: "#EA3D3B" },
   elk:         { name: "ELK Stack",      mono: "ELK", img: "/tech/elk-stack.svg",         color: "#00A9E5" },
@@ -239,10 +241,8 @@ const T = {
   azMonitor:   { name: "Azure Monitor Alerts", mono: "AMA", img: "/tech/azure-monitor-alerts.svg", color: "#5EA0EF" },
   servicenow:  { name: "ServiceNow",     mono: "SN", img: "/tech/servicenow.svg",       color: "#A6D8C0" },
   jira:        { name: "Jira",           icon: SiJira,           color: "#5B94F0" },
-  robusta:     { name: "Robusta", img: "/tech/robusta.svg", color: "#2BBFB2" },
-  incidentio:  { name: "incident.io", img: "/tech/incident-io.svg", color: "#F25533" },
-  pdRunbook:   { name: "PagerDuty Runbook Automation", icon: SiPagerduty, color: "#06AC38" },
-  ssmAutomation: { name: "AWS Systems Manager Automation", img: "/tech/aws-systems-manager-automation.png", color: "#E7157B" },
+  robusta:     { name: "Robusta", mono: "RB", img: "/tech/robusta.svg", color: "#2BBFB2" },
+  ssmAutomation: { name: "AWS Systems Manager", img: "/tech/aws-systems-manager-automation.png", color: "#E7157B" },
 } satisfies Record<string, Tool>;
 
 export const PIPELINE_STAGES: PipelineStage[] = [
@@ -661,12 +661,12 @@ export const PIPELINE_STAGES: PipelineStage[] = [
   },
 {
     id: "aiops", name: "AIOps & Self-Healing", short: "Automated alert triage, runbook execution & self-healing",
-    icon: Bot, tools: [T.robusta, T.incidentio, T.pdRunbook, T.ssmAutomation],
+    icon: Bot, tools: [T.dynatrace, T.datadog, T.holmesgpt, T.robusta, T.castai, T.ssmAutomation],
     categories: ["Observability", "Cloud"],
-    description: "Correlate alerts and diagnostic evidence with Robusta, execute approved remediation through PagerDuty Runbook Automation and AWS Systems Manager Automation, and verify recovery against service health signals. AI-assisted triage is optional; remediation remains policy-controlled.",
+    description: "Autonomous Kubernetes triage, alert correlation, and policy-governed remediation using Dynatrace Davis AI, Datadog Watchdog, HolmesGPT cluster investigations, Robusta automations, CAST AI optimization, and AWS Systems Manager runbooks.",
     input: "Alerts + diagnostic context + approved runbooks", output: "Audited remediation + verified recovery or escalation",
     bestPractices: ["Require approval for high-impact actions", "Use least-privilege execution roles", "Limit retries and blast radius; escalate failed recovery", "Audit actions and verify service health"],
-    commands: ["aws ssm describe-automation-documents", "aws ssm describe-automation-executions"],
+    commands: ["holmes investigate alert", "robusta playbooks list", "aws ssm start-automation-execution --document-name AWS-RestartEC2Instance"],
   },
 ];
 
