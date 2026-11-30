@@ -385,16 +385,6 @@ export function Pipeline() {
             const ariaLabel = `Stage ${i + 1} of ${PIPELINE_STAGES.length}: ${stage.name}. Status: ${s.label}${retried[stage.id] ? ", retried" : ""}. Tools: ${toolList}. ${stage.short} Press Enter for details.`;
             return (
               <Fragment key={stage.id}>
-                {phase && (
-                  <div className="col-span-full mt-4 rounded-xl border border-primary/20 bg-primary/5 p-4" role="group" aria-label={phase.name}>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-xs text-primary">PHASE {String(phaseIndex + 1).padStart(2, "0")}</span>
-                      <h3 className="text-base font-semibold text-foreground">{phase.name}</h3>
-                      <span className="rounded-full border border-foreground/10 px-2 py-0.5 text-[10px] text-muted-foreground">{phase.stageIds.length} stages</span>
-                    </div>
-                    <p className="mt-1 text-xs text-muted-foreground">{phase.note}</p>
-                  </div>
-                )}
                 {gate && (
                   <div className="col-span-full rounded-xl border border-amber-400/25 bg-amber-400/5 px-4 py-3" role="note" aria-label={gate.name}>
                     <div className="flex items-center gap-2">
@@ -404,6 +394,16 @@ export function Pipeline() {
                     </div>
                     <p className="mt-1 text-xs text-muted-foreground">{gate.description}</p>
                     <p className="mt-1 text-[11px] text-muted-foreground">{gate.checks.join(" · ")}</p>
+                  </div>
+                )}
+                {phase && (
+                  <div className="col-span-full mt-4 rounded-xl border border-primary/20 bg-primary/5 p-4" role="group" aria-label={phase.name}>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono text-xs text-primary">PHASE {String(phaseIndex + 1).padStart(2, "0")}</span>
+                      <h3 className="text-base font-semibold text-foreground">{phase.name}</h3>
+                      <span className="rounded-full border border-foreground/10 px-2 py-0.5 text-[10px] text-muted-foreground">{phase.stageIds.length} stages</span>
+                    </div>
+                    <p className="mt-1 text-xs text-muted-foreground">{phase.note}</p>
                   </div>
                 )}
                 <motion.button
