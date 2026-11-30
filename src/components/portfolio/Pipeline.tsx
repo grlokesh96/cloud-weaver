@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { CircleCheck, Timer, ShieldAlert, FileCheck, Fingerprint, ShieldCheck, Rocket, GitPullRequest, History, Activity, Gauge, GitCommitHorizontal, Info, Workflow, Layers, Shield } from "lucide-react";
+import { CircleCheck, Timer, ShieldAlert, FileCheck, Fingerprint, ShieldCheck, Rocket, GitPullRequest, History, Activity, Gauge, GitCommitHorizontal, Workflow, Layers, Shield } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { HiOutlineX, HiOutlinePlay, HiOutlinePause, HiOutlineRefresh, HiCheck, HiX } from "react-icons/hi";
@@ -281,22 +281,7 @@ export function Pipeline() {
                 <div key={metric.id} className="glass flex min-w-0 flex-col rounded-xl p-3 transition-transform duration-200 hover:-translate-y-0.5">
                   <div className="flex items-start justify-between gap-2">
                     <MetricIcon aria-hidden className="h-5 w-5 shrink-0" style={{ color: metric.accent }} />
-                    <details className="relative">
-                      <summary aria-label={`Definition of ${metric.label}`} className="cursor-pointer list-none rounded p-1 text-muted-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
-                        <Info aria-hidden className="h-4 w-4" />
-                      </summary>
-                      <div className="absolute right-0 top-full z-20 w-60 max-w-[min(75vw,18rem)] rounded-lg border border-foreground/15 bg-background p-3 text-xs leading-relaxed text-foreground shadow-lg">
-                        <p className="font-semibold">{metric.label}</p>
-                        <p className="mt-1 text-muted-foreground">{metric.description}</p>
-                        <ul className="mt-2 list-disc space-y-1 pl-4 text-muted-foreground">
-                          {metric.context.map(line => <li key={line}>{line}</li>)}
-                        </ul>
-                        <p className="mt-2 border-t border-foreground/10 pt-2 text-muted-foreground">
-                          Potential source: {metric.futureSource}
-                        </p>
-                        <p className="mt-1 text-muted-foreground">Hypothetical scenario · not live telemetry</p>
-                      </div>
-                    </details>
+
                   </div>
                   <div className="mt-2 break-words text-[10px] font-medium text-muted-foreground">{metric.category}</div>
                   <div className="mt-1 break-words text-xs font-medium leading-snug">{metric.label}</div>
