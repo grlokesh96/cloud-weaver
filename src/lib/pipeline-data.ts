@@ -90,6 +90,7 @@ const T = {
 
   eslint:      { name: "ESLint",         icon: SiEslint,         color: "#8A72F0" },
   pylint:      { name: "Pylint",         mono: "PY", img: "/tech/pylint.svg",             color: "#FFD43B" },
+  ruff:        { name: "Ruff",           mono: "RU", img: "/tech/ruff.svg",               color: "#D7FF64" },
   checkstyle:  { name: "Checkstyle",     mono: "CS", img: "/tech/checkstyle.png",             color: "#F5A623" },
   prettier:    { name: "Prettier",       icon: SiPrettier,       color: "#F7B93E" },
   pmd:         { name: "PMD",            mono: "PMD", img: "/tech/pmd.svg",            color: "#7B68EE" },
@@ -259,7 +260,7 @@ export const PIPELINE_STAGES: PipelineStage[] = [
   },
   {
     id: "lint", name: "Code Quality", short: "Lint & style checks",
-    icon: Sparkles, tools: [T.eslint, T.sonar, T.codeql, T.pylint, T.prettier, T.pmd, T.spotbugs],
+    icon: Sparkles, tools: [T.eslint, T.sonar, T.codeql, T.ruff, T.prettier, T.pmd, T.spotbugs],
     categories: ["CI"],
     description: "Static style, complexity, and correctness checks with fail-fast gates.",
     input: "Source", output: "Lint report",

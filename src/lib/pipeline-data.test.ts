@@ -55,6 +55,14 @@ describe("requested pipeline additions", () => {
     assert.equal(PIPELINE_STAGES.filter(stage => stage.categories.includes("Cloud")).length, 5);
   });
 
+  test("shows Ruff in Code Quality with its official logo", () => {
+    const stage = PIPELINE_STAGES.find(item => item.id === "lint");
+    const names = stage?.tools.map(tool => tool.name) ?? [];
+    assert.deepEqual(names, ["ESLint", "SonarQube", "CodeQL", "Ruff", "Prettier", "PMD", "SpotBugs"]);
+    const tool = stage?.tools.find(item => item.name === "Ruff");
+    assert.equal(tool?.img, "/tech/ruff.svg");
+  });
+
   test("places FinOps immediately after IaC Security and before Container Security", () => {
     assert.deepEqual(PIPELINE_STAGES.slice(11, 14).map(stage => stage.name), [
       "IaC Security", "FinOps & Cost Estimation", "Container Security",
