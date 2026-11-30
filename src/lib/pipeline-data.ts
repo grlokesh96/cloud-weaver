@@ -144,8 +144,8 @@ const T = {
   playwright:  { name: "Playwright",     mono: "PW", img: "/tech/playwright.svg", color: "#2EAD33" },
   codecov:     { name: "Codecov",        mono: "CC", img: "/tech/codecov.svg", color: "#FF3D8F" },
 
-  dockerBuildx: { name: "Docker Buildx", icon: SiDocker, color: "#2496ED" },
-  dockerBuildkit: { name: "Docker BuildKit", icon: SiDocker, color: "#2496ED" },
+  buildkit: { name: "BuildKit", mono: "BK", img: "/tech/buildkit.svg", color: "#2496ED" },
+  buildah: { name: "Buildah", mono: "BH", img: "/tech/buildah.svg", color: "#892CA0" },
   docker:      { name: "Docker",         icon: SiDocker,         color: "#2496ED" },
   make:        { name: "Make",           icon: SiGnu,            color: "#E05B57" },
   bazel:       { name: "Bazel",          icon: SiBazel,          color: "#43A047" },
@@ -428,7 +428,7 @@ export const PIPELINE_STAGES: PipelineStage[] = [
   },
   {
     id: "image-build", name: "Container Image Build", short: "Build reproducible OCI images",
-    icon: Container, tools: [T.docker, T.dockerBuildx, T.dockerBuildkit, T.podman, T.ghActions],
+    icon: Container, tools: [T.docker, T.buildkit, T.buildah, T.podman, T.ghActions],
     categories: ["Containers", "CI"],
     description: "Build an immutable OCI candidate image from the tested application using multi-stage Dockerfiles, minimal base images and reproducible build settings before scanning or registry promotion.",
     input: "Validated application artifact, Dockerfile and locked dependencies",
