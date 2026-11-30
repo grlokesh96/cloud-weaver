@@ -1,4 +1,5 @@
 import type { IconType } from "react-icons";
+import azureReposLogo from "@/assets/azure-repos.svg.asset.json";
 import {
   SiGithub, SiGitlab, SiBitbucket, SiGithubactions, SiJenkins, SiCircleci,
   SiNodedotjs, SiNpm, SiYarn, SiPnpm, SiApachemaven, SiGradle, SiPython, SiGo,
@@ -57,7 +58,7 @@ const T = {
   github:      { name: "GitHub",         icon: SiGithub,         color: "#f0f6fc" },
   gitlab:      { name: "GitLab",         icon: SiGitlab,         color: "#FC6D26" },
   bitbucket:   { name: "Bitbucket",      icon: SiBitbucket,      color: "#2684FF" },
-  azRepos:     { name: "Azure Repos",    mono: "AR", img: "/tech/azure-repos.svg", color: "#0078D4" },
+  azRepos:     { name: "Azure Repos",    mono: "AR", img: azureReposLogo.url, color: "#0078D4" },
   codeowners:  { name: "CODEOWNERS",     mono: "CO", icon: GoPeople, color: "#8B949E" },
   pr:          { name: "Pull Request",   mono: "PR", icon: GoGitPullRequest,             color: "#2088FF" },
   mr:          { name: "Merge Request",  mono: "MR", icon: GoGitMerge,    color: "#FC6D26" },
