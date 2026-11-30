@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { CircleCheck, Timer, ShieldAlert, FileCheck, Fingerprint, ShieldCheck, Rocket, GitPullRequest, History, Activity, Gauge, GitCommitHorizontal, Info } from "lucide-react";
+import { CircleCheck, Timer, ShieldAlert, FileCheck, Fingerprint, ShieldCheck, Rocket, GitPullRequest, History, Activity, Gauge, GitCommitHorizontal, Info, Workflow, Layers, Shield } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { HiOutlineX, HiOutlinePlay, HiOutlinePause, HiOutlineRefresh, HiCheck, HiX } from "react-icons/hi";
@@ -240,24 +240,39 @@ export function Pipeline() {
       </div>
 
       <div className="section-container">
-        <div className="flex flex-col items-start gap-2">
-          <span className="font-mono text-xs uppercase tracking-widest text-primary">/ DevSecOps Pipeline</span>
-          <h2 id="pipeline-heading" className="max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-            From commit to production - secured, automated, and observable.
+        {/* Compact platform overview — capability labels are architectural, not live status. */}
+        <div className="glass rounded-xl border border-foreground/10 px-4 py-4 sm:px-5">
+          <h2 id="pipeline-heading" className="text-xl font-bold leading-tight tracking-tight sm:text-2xl lg:text-3xl">
+            From Commit to Production — Secured, Automated, and Observable.
           </h2>
-          <p id="pipeline-desc" className="mt-2 max-w-2xl text-sm text-muted-foreground">
-            {PIPELINE_STAGES.length} stages · {PIPELINE_TOOL_COUNT} unique tools ·&nbsp;Signed artifacts ·&nbsp;policy-gated deployments
+          <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 md:flex md:flex-wrap md:items-center md:gap-x-6 lg:gap-x-8" aria-label="DevSecOps architecture overview">
+            <div className="flex min-w-0 items-center gap-2 transition-colors hover:text-foreground" aria-label={`${PIPELINE_STAGES.length} pipeline stages`}>
+              <Workflow aria-hidden="true" className="h-4 w-4 shrink-0 text-cyan-400" />
+              <span className="font-semibold tabular-nums">{PIPELINE_STAGES.length}</span>
+              <span className="text-xs text-muted-foreground">Pipeline Stages</span>
+            </div>
+            <div className="flex min-w-0 items-center gap-2 transition-colors hover:text-foreground" aria-label={`${PIPELINE_TOOL_COUNT} DevSecOps tools`}>
+              <Layers aria-hidden="true" className="h-4 w-4 shrink-0 text-purple-400" />
+              <span className="font-semibold tabular-nums">{PIPELINE_TOOL_COUNT}</span>
+              <span className="text-xs text-muted-foreground">DevSecOps Tools</span>
+            </div>
+            <div className="flex min-w-0 items-center gap-2 transition-colors hover:text-foreground">
+              <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-green-400" />
+              <span className="text-xs font-medium">Signed Artifacts</span>
+            </div>
+            <div className="flex min-w-0 items-center gap-2 transition-colors hover:text-foreground">
+              <Shield aria-hidden="true" className="h-4 w-4 shrink-0 text-cyan-400" />
+              <span className="text-xs font-medium">Policy-Gated Deployments</span>
+            </div>
+          </div>
+          <p id="pipeline-desc" className="mt-3 text-xs text-muted-foreground">
+            Interactive architecture demonstration · Not connected to live production telemetry.
           </p>
         </div>
 
-
-        <p className="mt-2 text-xs text-muted-foreground">
-          Interactive architecture demo: simulated stage statuses and sample dashboard metrics, not actual CI/CD telemetry.
-        </p>
-
         {/* Dashboard stats */}
         <section className="mt-5" aria-label="DevSecOps metrics" aria-describedby="enterprise-dashboard-caption">
-          <p id="enterprise-dashboard-caption" className="mt-1 text-xs text-muted-foreground">Illustrative enterprise metrics · 30-day reporting window · Not connected to live telemetry.</p>
+          <p id="enterprise-dashboard-caption" className="sr-only">Illustrative enterprise metrics over a 30-day reporting window; not connected to live telemetry.</p>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-6">
             {PIPELINE_STATS.map(metric => {
               const MetricIcon = metricIcons[metric.icon];
