@@ -242,6 +242,7 @@ export function Pipeline() {
       <div className="section-container">
         {/* Compact platform overview — capability labels are architectural, not live status. */}
         <div className="glass rounded-xl border border-foreground/10 px-4 py-4 sm:px-5">
+          <span className="mb-2 block font-mono text-xs uppercase tracking-widest text-primary">/ DevSecOps Pipeline</span>
           <h2 id="pipeline-heading" className="text-xl font-bold leading-tight tracking-tight sm:text-2xl lg:text-3xl">
             From Commit to Production — Secured, Automated, and Observable.
           </h2>
