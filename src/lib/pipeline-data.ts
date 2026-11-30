@@ -26,7 +26,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 
 export type StageCategory =
-  | "Source" | "CI" | "Security" | "Testing" | "Containers"
+  | "Development" | "Source" | "CI" | "Security" | "Testing" | "Containers"
   | "Infrastructure" | "GitOps" | "CD" | "Observability" | "Cloud";
 
 /** A tool inside a stage: either a real brand icon or a monogram fallback with brand color. */
@@ -54,6 +54,11 @@ export interface PipelineStage {
 
 // ---------- Tool presets (reused across stages) ----------
 const T = {
+  preCommit: { name: "pre-commit", mono: "PC", color: "#FAB040" },
+  husky: { name: "Husky", mono: "HU", color: "#A78BFA" },
+  commitlint: { name: "Commitlint", mono: "CL", color: "#3B82F6" },
+  lintStaged: { name: "lint-staged", mono: "LS", color: "#22C55E" },
+
   github:      { name: "GitHub",         icon: SiGithub,         color: "#f0f6fc" },
   gitlab:      { name: "GitLab",         icon: SiGitlab,         color: "#FC6D26" },
   bitbucket:   { name: "Bitbucket",      icon: SiBitbucket,      color: "#2684FF" },
@@ -222,6 +227,23 @@ const T = {
 } satisfies Record<string, Tool>;
 
 export const PIPELINE_STAGES: PipelineStage[] = [
+  {
+    id: "pre-commit", name: "Pre-commit Validation", short: "Validate staged code & commits",
+    icon: ShieldCheck, tools: [T.preCommit, T.husky, T.commitlint, T.lintStaged],
+    categories: ["Development"],
+    description: "Detect code quality, security, formatting and commit-standard issues before developers push their code.",
+    input: "Local source code / staged files", output: "Validated commits",
+    bestPractices: [
+      "Shift-left security validation",
+      "Automated linting and formatting",
+      "Conventional commit enforcement",
+      "Secret detection before commits",
+      "YAML and JSON syntax validation",
+      "Fast, staged-file validation",
+      "Repeat mandatory checks in CI to prevent local hook bypass",
+    ],
+    commands: ["pre-commit install", "pre-commit run --all-files", "npx lint-staged", "npx commitlint --from HEAD~1 --to HEAD"],
+  },
   {
     id: "scm", name: "Source Control", short: "Commit & push code",
     icon: GitCommit, tools: [T.github, T.gitlab, T.bitbucket, T.azRepos],
@@ -456,7 +478,7 @@ export const PIPELINE_STAGES: PipelineStage[] = [
 ];
 
 export const PIPELINE_FILTERS: (StageCategory | "All")[] = [
-  "All", "Security", "Testing", "CI", "CD", "Containers",
+  "All", "Development", "Security", "Testing", "CI", "CD", "Containers",
   "Cloud", "Infrastructure", "GitOps", "Observability",
 ];
 
