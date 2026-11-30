@@ -1,10 +1,10 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { HiOutlineX, HiOutlinePlay, HiOutlinePause, HiOutlineRefresh, HiCheck, HiX } from "react-icons/hi";
 
 import {
-  PIPELINE_STAGES, PIPELINE_FILTERS, PIPELINE_STATS,
+  PIPELINE_STAGES, PIPELINE_PHASES, PIPELINE_GATES, PIPELINE_TOOL_COUNT, PIPELINE_FILTERS, PIPELINE_STATS,
   type PipelineStage, type StageCategory, type Tool,
 } from "@/lib/pipeline-data";
 
@@ -243,10 +243,15 @@ export function Pipeline() {
             From commit to production - secured, automated, and observable.
           </h2>
           <p id="pipeline-desc" className="mt-2 max-w-2xl text-sm text-muted-foreground">
-            {PIPELINE_STAGES.length} stages · 90+ integrated tools ·&nbsp;Signed artifacts ·&nbsp;policy-gated deployments ·&nbsp;real-time observability&nbsp;
+            {PIPELINE_PHASES.length} phases · {PIPELINE_STAGES.length} stages · {PIPELINE_GATES.length} governance gates · {PIPELINE_TOOL_COUNT} unique tools ·&nbsp;Signed artifacts ·&nbsp;policy-gated deployments
           </p>
         </div>
 
+
+        <p className="mt-2 text-xs text-muted-foreground">
+          Interactive architecture demo: simulated stage statuses and sample dashboard metrics, not actual CI/CD telemetry.
+          Infrastructure provisioning is a separate approved workflow; SRE controls run continuously.
+        </p>
 
         {/* Dashboard stats */}
         <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
@@ -298,7 +303,7 @@ export function Pipeline() {
             </div>
             <p className="text-[11px] text-muted-foreground" role="status" aria-live="polite">
               {filter === "All"
-                ? `Showing all ${PIPELINE_STAGES.length} stages`
+                ? `Showing all ${PIPELINE_STAGES.length} stages across ${PIPELINE_PHASES.length} phases`
                 : `Showing ${PIPELINE_STAGES.filter(s => s.categories.includes(filter as StageCategory)).length} of ${PIPELINE_STAGES.length} stages — others dimmed`}
             </p>
           </div>
@@ -369,6 +374,9 @@ export function Pipeline() {
           aria-label="DevSecOps pipeline stages. Use arrow keys to move, Enter to open details."
         >
           {PIPELINE_STAGES.map((stage, i) => {
+            const phaseIndex = PIPELINE_PHASES.findIndex(phase => phase.stageIds[0] === stage.id);
+            const phase = phaseIndex >= 0 ? PIPELINE_PHASES[phaseIndex] : null;
+            const gate = PIPELINE_GATES.find(item => item.beforeStageId === stage.id);
             const status = statuses[stage.id];
             const dim = !matchesFilter(stage);
             const s = statusStyle[status];
@@ -376,8 +384,29 @@ export function Pipeline() {
             const toolList = stage.tools.map(t => t.name).join(", ");
             const ariaLabel = `Stage ${i + 1} of ${PIPELINE_STAGES.length}: ${stage.name}. Status: ${s.label}${retried[stage.id] ? ", retried" : ""}. Tools: ${toolList}. ${stage.short} Press Enter for details.`;
             return (
-              <motion.button
-                key={stage.id}
+              <Fragment key={stage.id}>
+                {phase && (
+                  <div className="col-span-full mt-4 rounded-xl border border-primary/20 bg-primary/5 p-4" role="group" aria-label={phase.name}>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono text-xs text-primary">PHASE {String(phaseIndex + 1).padStart(2, "0")}</span>
+                      <h3 className="text-base font-semibold text-foreground">{phase.name}</h3>
+                      <span className="rounded-full border border-foreground/10 px-2 py-0.5 text-[10px] text-muted-foreground">{phase.stageIds.length} stages</span>
+                    </div>
+                    <p className="mt-1 text-xs text-muted-foreground">{phase.note}</p>
+                  </div>
+                )}
+                {gate && (
+                  <div className="col-span-full rounded-xl border border-amber-400/25 bg-amber-400/5 px-4 py-3" role="note" aria-label={gate.name}>
+                    <div className="flex items-center gap-2">
+                      <span aria-hidden className="text-amber-300">◆</span>
+                      <h4 className="text-sm font-semibold">{gate.name}</h4>
+                      <span className="text-[10px] text-muted-foreground">Architecture checkpoint · simulated</span>
+                    </div>
+                    <p className="mt-1 text-xs text-muted-foreground">{gate.description}</p>
+                    <p className="mt-1 text-[11px] text-muted-foreground">{gate.checks.join(" · ")}</p>
+                  </div>
+                )}
+                <motion.button
                 ref={el => { cardRefs.current[i] = el; }}
                 layout
                 onClick={() => setActive(stage)}
@@ -524,6 +553,7 @@ export function Pipeline() {
                   </>
                 )}
               </motion.button>
+              </Fragment>
             );
           })}
         </div>
