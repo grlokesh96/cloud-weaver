@@ -3,6 +3,15 @@ import { strict as assert } from "node:assert";
 import { PIPELINE_STAGES } from "./pipeline-data";
 
 describe("requested pipeline additions", () => {
+  test("shows Opsgenie instead of AWS EventBridge in Stage 34", () => {
+    const stage = PIPELINE_STAGES[33];
+    assert.equal(stage?.id, "notify");
+    assert.equal(stage?.tools.length, 8);
+    assert.equal(stage?.tools[3]?.name, "Opsgenie");
+    assert.equal(stage?.tools[3]?.img, "/tech/opsgenie.svg");
+    assert.ok(!stage?.tools.some(tool => tool.name === "AWS EventBridge"));
+  });
+
   test("shows four local vector icons in Stage 01 Pre-commit Validation", () => {
     const stage = PIPELINE_STAGES[0];
     assert.equal(stage?.id, "pre-commit");
