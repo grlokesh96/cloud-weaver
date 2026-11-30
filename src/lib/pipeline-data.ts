@@ -73,6 +73,8 @@ const T = {
 
   node:        { name: "Node.js",        icon: SiNodedotjs,      color: "#3C873A" },
   npm:         { name: "npm",            icon: SiNpm,            color: "#CB3837" },
+  pip:         { name: "pip", mono: "PIP", img: "/tech/pip.svg", color: "#3775A9" },
+  bundler:     { name: "Bundler", mono: "BD", img: "/tech/bundler.svg", color: "#CC342D" },
   yarn:        { name: "Yarn",           icon: SiYarn,           color: "#2C8EBB" },
   pnpm:        { name: "pnpm",           icon: SiPnpm,           color: "#F69220" },
   maven:       { name: "Maven",          icon: SiApachemaven,    color: "#C71A36" },
@@ -243,7 +245,7 @@ export const PIPELINE_STAGES: PipelineStage[] = [
   },
   {
     id: "deps", name: "Dependency Management", short: "Resolve & cache modules",
-    icon: Package, tools: [T.npm, T.yarn, T.pnpm, T.maven, T.gradle, T.python, T.go, T.composer, T.nuget],
+    icon: Package, tools: [T.npm, T.pip, T.cargo, T.bundler, T.maven, T.gradle, T.go],
     categories: ["CI"],
     description: "Restore deterministic dependencies from lockfiles with layer caching and private registry proxy.",
     input: "Lockfile", output: "node_modules / .m2 / venv",
