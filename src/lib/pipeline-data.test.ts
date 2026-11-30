@@ -173,21 +173,21 @@ describe("requested pipeline additions", () => {
     assert.deepEqual(stage?.tools.map(tool => tool.name), ["Infracost", "Kubecost", "OpenCost", "CAST AI"]);
   });
 
-  test("includes CAST AI exactly once in FinOps with its local logo", () => {
+  test("includes CAST AI in FinOps and AIOps with its local logo", () => {
     const placements = PIPELINE_STAGES.flatMap(stage =>
       stage.tools.filter(tool => tool.name === "CAST AI").map(tool => ({ stage: stage.id, logo: tool.img }))
     );
-    assert.deepEqual(placements, [{ stage: "finops", logo: "/tech/cast-ai.svg" }]);
+    assert.deepEqual(placements, [{ stage: "finops", logo: "/tech/cast-ai.svg" }, { stage: "aiops", logo: "/tech/cast-ai.svg" }]);
   });
 
-  test("ends with Notifications followed by AIOps and its requested tools", () => {
-    assert.deepEqual(PIPELINE_STAGES.slice(-2).map(stage => stage.name), [
-      "Notifications", "AIOps & Self-Healing",
-    ]);
+  test("places AIOps after Notifications and Disaster Recovery with its requested tools", () => {
+    assert.deepEqual(PIPELINE_STAGES.slice(33, 36).map(stage => stage.id), ["notify", "disaster-recovery", "aiops"]);
     const stage = PIPELINE_STAGES.find(item => item.id === "aiops");
     assert.deepEqual(stage?.categories, ["Observability", "Cloud"]);
     assert.deepEqual(stage?.tools.map(tool => tool.name), [
-      "Robusta", "incident.io", "PagerDuty Runbook Automation", "AWS Systems Manager Automation",
+      "Dynatrace", "Datadog", "HolmesGPT", "Robusta", "CAST AI", "AWS Systems Manager",
     ]);
+    assert.ok(!stage?.tools.some(tool => ["incident.io", "PagerDuty Runbook Automation"].includes(tool.name)));
+    assert.equal(stage?.tools[2]?.img, "/tech/holmesgpt.svg");
   });
 });
