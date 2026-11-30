@@ -3,6 +3,14 @@ import { strict as assert } from "node:assert";
 import { PIPELINE_STAGES } from "./pipeline-data";
 
 describe("requested pipeline additions", () => {
+  test("uses the static Black Duck SVG in Stage 08 SCA", () => {
+    const stage = PIPELINE_STAGES[7];
+    assert.equal(stage?.id, "sca");
+    const tools = stage?.tools.filter(tool => tool.name === "Black Duck") ?? [];
+    assert.equal(tools.length, 1);
+    assert.equal(tools[0]?.img, "/tech/blackduck.svg");
+  });
+
   test("shows the seven requested dependency managers in Stage 04", () => {
     const stage = PIPELINE_STAGES[3];
     assert.equal(stage?.id, "deps");

@@ -111,7 +111,8 @@ const T = {
   owaspDC:     { name: "OWASP DC",       icon: SiOwasp,          color: "#F26522" },
   snyk:        { name: "Snyk",           icon: SiSnyk,           color: "#8F8CE8" },
   dependabot:  { name: "Dependabot",     icon: SiDependabot,     color: "#42AEE8" },
-  renovate:    { name: "Black Duck",     mono: "BD", img: "/tech/blackduck.png", color: "#FFC20E" },
+  blackduck:   { name: "Black Duck", mono: "BD", img: "/tech/blackduck.svg", color: "#FFC20E" },
+  renovate:    { name: "Black Duck", mono: "BD", img: "/tech/blackduck.svg", color: "#FFC20E" }, // backward-compatibility alias
 
   jmeter:      { name: "JMeter",         icon: SiApachejmeter,   color: "#D22128" },
   jest:        { name: "Jest",           icon: SiJest,           color: "#C21325" },
@@ -281,7 +282,7 @@ export const PIPELINE_STAGES: PipelineStage[] = [
   },
   {
     id: "sca", name: "Software Composition Analysis", short: "Dependency vuln scan",
-    icon: Boxes, tools: [T.owaspDC, T.snyk, T.dependabot, T.renovate],
+    icon: Boxes, tools: [T.owaspDC, T.snyk, T.dependabot, T.blackduck],
     categories: ["Security"],
     description: "Detect vulnerable transitive dependencies and license risk; auto-PR patches.",
     input: "Lockfile / SBOM", output: "Vulnerability report",
