@@ -8,7 +8,7 @@ import {
   SiKubernetes, SiJfrog, SiTrivy, SiSpdx, SiHashicorp, SiAnsible, SiPulumi,
   SiPrometheus, SiGrafana, SiOpentelemetry, SiDatadog, SiFluentbit,
   SiDash0,
-  SiPagerduty, SiJira, SiPortswigger, SiZap, SiFalco, SiAqua,
+  SiPagerduty, SiJira, SiPortswigger, SiZap, SiFalco, SiAqua, SiVault,
 } from "react-icons/si";
 import { FaSlack, FaGitAlt } from "react-icons/fa6";
 import { BsMicrosoftTeams } from "react-icons/bs";
@@ -64,11 +64,11 @@ const T = {
   linkerd: { name: "Linkerd", img: "/tech/linkerd.svg", color: "#2BEDA7" },
   hubble: { name: "Hubble", img: "/tech/hubble.svg", color: "#F8C517" },
   calico: { name: "Calico", img: "/tech/calico.svg", color: "#F58220" },
-  vault: { name: "HashiCorp Vault", mono: "V", color: "#FFD814" },
+  vault: { name: "HashiCorp Vault", icon: SiVault, color: "#FFD814" },
   awsSecretsManager: { name: "AWS Secrets Manager", mono: "SM", img: "/tech/aws-secrets-manager.svg", color: "#DD344C" },
-  azureKeyVault: { name: "Azure Key Vault", mono: "KV", color: "#0078D4" },
-  externalSecrets: { name: "External Secrets Operator", mono: "ESO", color: "#326CE5" },
-  spiffeSpire: { name: "SPIFFE/SPIRE", mono: "SPI", color: "#4A90D9" },
+  azureKeyVault: { name: "Azure Key Vault", mono: "KV", img: "/tech/azure-key-vault.svg", color: "#0078D4" },
+  externalSecrets: { name: "External Secrets Operator", mono: "ESO", img: "/tech/external-secrets-operator.svg", color: "#326CE5" },
+  spiffeSpire: { name: "SPIFFE/SPIRE", mono: "SPI", img: "/tech/spiffe.svg", color: "#00AEEF" },
 
   preCommit: { name: "pre-commit", mono: "PC", color: "#FAB040" },
   husky: { name: "Husky", mono: "HU", color: "#A78BFA" },
