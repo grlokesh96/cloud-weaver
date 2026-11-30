@@ -160,6 +160,9 @@ const T = {
   cosign:      { name: "Cosign",         mono: "CO", img: "/tech/cosign.svg", color: "#3B82F6" },
   sigstore:    { name: "Sigstore",       mono: "SS", img: "/tech/sigstore.svg", color: "#2E86AB" },
   notary:      { name: "Notary v2",      mono: "NT", img: "/tech/notary.svg", color: "#F59E0B" },
+  cosignSigstore: { name: "Cosign (Sigstore)", mono: "CS", img: "/tech/cosign.svg", color: "#3B82F6" },
+  notation:      { name: "Notation", mono: "NT", img: "/tech/notation.svg", color: "#F59E0B" },
+  awsSigner:     { name: "AWS Signer", mono: "SGN", img: "/tech/aws-signer.svg", color: "#E7157B" },
 
   ecr:         { name: "Amazon ECR",     mono: "ECR", img: "/tech/aws-ecr.svg", color: "#FF9900" },
   dockerHub:   { name: "Docker Hub",     icon: SiDocker,         color: "#2496ED" },
@@ -362,7 +365,7 @@ export const PIPELINE_STAGES: PipelineStage[] = [
   },
   {
     id: "sign", name: "Image Signing", short: "Keyless sign & attest",
-    icon: PenLine, tools: [T.cosign, T.sigstore, T.notary],
+    icon: PenLine, tools: [T.cosignSigstore, T.notation, T.awsSigner],
     categories: ["Security", "Containers"],
     description: "Keyless sign images and attach SBOM + provenance attestations to a transparency log.",
     input: "Image + SBOM", output: "Signature + attestation",
