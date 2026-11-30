@@ -281,7 +281,6 @@ export function Pipeline() {
                 <div key={metric.id} className="glass flex min-w-0 flex-col rounded-xl p-3 transition-transform duration-200 hover:-translate-y-0.5">
                   <div className="flex items-start justify-between gap-2">
                     <MetricIcon aria-hidden className="h-5 w-5 shrink-0" style={{ color: metric.accent }} />
-
                   </div>
                   <div className="mt-2 break-words text-[10px] font-medium text-muted-foreground">{metric.category}</div>
                   <div className="mt-1 break-words text-xs font-medium leading-snug">{metric.label}</div>
