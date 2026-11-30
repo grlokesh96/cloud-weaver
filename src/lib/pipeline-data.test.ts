@@ -3,6 +3,16 @@ import { strict as assert } from "node:assert";
 import { PIPELINE_STAGES } from "./pipeline-data";
 
 describe("requested pipeline additions", () => {
+  test("shows the requested SBOM tools in Stage 15", () => {
+    const stage = PIPELINE_STAGES[14];
+    assert.equal(stage?.id, "sbom");
+    assert.deepEqual(stage?.tools.map(tool => tool.name), ["Syft", "CycloneDX", "cdxgen", "Dependency-Track"]);
+    assert.equal(stage?.tools.find(tool => tool.name === "cdxgen")?.img, "/tech/cdxgen.svg");
+    assert.equal(stage?.tools.find(tool => tool.name === "Dependency-Track")?.img, "/tech/dependency-track.svg");
+    assert.ok(!stage?.tools.some(tool => tool.name === "SPDX"));
+    assert.equal(stage?.output, "SBOM & Vulnerability Audit (CycloneDX / Dependency-Track)");
+  });
+
   test("uses the static Black Duck SVG in Stage 08 SCA", () => {
     const stage = PIPELINE_STAGES[7];
     assert.equal(stage?.id, "sca");
