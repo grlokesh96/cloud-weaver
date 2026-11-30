@@ -54,6 +54,12 @@ export interface PipelineStage {
 
 // ---------- Tool presets (reused across stages) ----------
 const T = {
+  vault: { name: "HashiCorp Vault", mono: "V", color: "#FFD814" },
+  awsSecretsManager: { name: "AWS Secrets Manager", mono: "SM", img: "/tech/aws-secrets-manager.svg", color: "#DD344C" },
+  azureKeyVault: { name: "Azure Key Vault", mono: "KV", color: "#0078D4" },
+  externalSecrets: { name: "External Secrets Operator", mono: "ESO", color: "#326CE5" },
+  spiffeSpire: { name: "SPIFFE/SPIRE", mono: "SPI", color: "#4A90D9" },
+
   preCommit: { name: "pre-commit", mono: "PC", color: "#FAB040" },
   husky: { name: "Husky", mono: "HU", color: "#A78BFA" },
   commitlint: { name: "Commitlint", mono: "CL", color: "#3B82F6" },
@@ -243,6 +249,37 @@ export const PIPELINE_STAGES: PipelineStage[] = [
       "Repeat mandatory checks in CI to prevent local hook bypass",
     ],
     commands: ["pre-commit install", "pre-commit run --all-files", "npx lint-staged", "npx commitlint --from HEAD~1 --to HEAD"],
+  },
+  {
+    id: "secrets-identity", name: "Secrets & Identity Management", short: "Secure identities & secrets",
+    icon: KeyRound, tools: [T.vault, T.awsSecretsManager, T.azureKeyVault, T.externalSecrets, T.spiffeSpire],
+    categories: ["Security", "Cloud"],
+    description: "Secure workload identities, short-lived credentials and application secrets through centralized secrets management, automated rotation and identity-based authentication.",
+    input: "Workload identities, application secrets and authentication policies",
+    output: "Short-lived credentials, authenticated workloads and securely injected secrets",
+    bestPractices: [
+      "Centralized secrets management",
+      "OIDC-based authentication for CI/CD",
+      "Short-lived and dynamically generated credentials",
+      "Automated secret rotation and expiration",
+      "Least-privilege IAM and RBAC policies",
+      "Kubernetes secrets synchronization using External Secrets Operator",
+      "Workload identity and mutual TLS using SPIFFE/SPIRE",
+      "Encryption at rest and in transit",
+      "Never hardcode credentials in source code, Docker images or pipeline files",
+      "Enable secret access auditing and monitoring",
+      "Prefer workload identity over static access keys",
+      "Never expose sensitive values in CI/CD logs",
+    ],
+    commands: [
+      "vault auth list",
+      "vault secrets list",
+      "aws secretsmanager list-secrets",
+      "az keyvault secret list --vault-name my-vault",
+      "kubectl get externalsecrets -A",
+      "kubectl get clustersecretstores",
+      "spire-server entry show",
+    ],
   },
   {
     id: "scm", name: "Source Control", short: "Commit & push code",
