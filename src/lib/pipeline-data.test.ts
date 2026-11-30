@@ -3,6 +3,14 @@ import { strict as assert } from "node:assert";
 import { PIPELINE_STAGES } from "./pipeline-data";
 
 describe("requested pipeline additions", () => {
+  test("shows the seven requested dependency managers in Stage 04", () => {
+    const stage = PIPELINE_STAGES[3];
+    assert.equal(stage?.id, "deps");
+    assert.deepEqual(stage?.tools.map(tool => tool.name), ["npm", "pip", "Cargo", "Bundler", "Maven", "Gradle", "Go"]);
+    assert.equal(stage?.tools.find(tool => tool.name === "pip")?.img, "/tech/pip.svg");
+    assert.equal(stage?.tools.find(tool => tool.name === "Bundler")?.img, "/tech/bundler.svg");
+  });
+
   test("replaces CodeQL with Veracode in Stage 07 SAST", () => {
     const stage = PIPELINE_STAGES[6];
     assert.equal(stage?.id, "sast");
