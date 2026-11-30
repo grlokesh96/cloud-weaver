@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
+import { CircleCheck, Timer, ShieldAlert, FileCheck, Fingerprint, ShieldCheck, Rocket, GitPullRequest, History, Activity, Gauge, GitCommitHorizontal, Info } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { HiOutlineX, HiOutlinePlay, HiOutlinePause, HiOutlineRefresh, HiCheck, HiX } from "react-icons/hi";
@@ -7,6 +8,8 @@ import {
   PIPELINE_STAGES, PIPELINE_TOOL_COUNT, PIPELINE_FILTERS, PIPELINE_STATS,
   type PipelineStage, type StageCategory, type Tool,
 } from "@/lib/pipeline-data";
+
+const metricIcons = { CircleCheck, Timer, ShieldAlert, FileCheck, Fingerprint, ShieldCheck, Rocket, GitPullRequest, History, Activity, Gauge, GitCommitHorizontal };
 
 type Status = "waiting" | "running" | "success" | "failed" | "retrying" | "skipped";
 
@@ -253,14 +256,37 @@ export function Pipeline() {
         </p>
 
         {/* Dashboard stats */}
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
-          {PIPELINE_STATS.map(s => (
-            <div key={s.label} className="glass rounded-xl p-3">
-              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">{s.label}</div>
-              <div className="mt-1 text-lg font-semibold" style={{ color: s.accent }}>{s.value}</div>
-            </div>
-          ))}
-        </div>
+        <section className="mt-5" aria-labelledby="enterprise-dashboard-heading" aria-describedby="enterprise-dashboard-caption">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 id="enterprise-dashboard-heading" className="text-lg font-semibold">Enterprise DevSecOps Dashboard</h3>
+            <span className="rounded-full border border-foreground/15 px-2 py-0.5 text-[11px] text-muted-foreground">Sample Data</span>
+          </div>
+          <p className="mt-1 text-sm text-muted-foreground">Illustrative CI/CD performance, security, software supply chain, DORA and service reliability metrics.</p>
+          <p id="enterprise-dashboard-caption" className="mt-1 text-xs text-muted-foreground">These metrics are demonstration values and are not connected to live production telemetry.</p>
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-6">
+            {PIPELINE_STATS.map(metric => {
+              const MetricIcon = metricIcons[metric.icon];
+              return (
+                <div key={metric.id} className="glass flex min-w-0 flex-col rounded-xl p-3 transition-transform duration-200 hover:-translate-y-0.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <MetricIcon aria-hidden className="h-5 w-5 shrink-0" style={{ color: metric.accent }} />
+                    <details className="relative">
+                      <summary aria-label={`Definition of ${metric.label}`} className="cursor-pointer list-none rounded p-1 text-muted-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                        <Info aria-hidden className="h-4 w-4" />
+                      </summary>
+                      <div className="absolute right-0 top-full z-20 w-40 max-w-[40vw] rounded-lg border border-foreground/15 bg-background p-2 text-xs text-foreground shadow-lg">
+                        {metric.description}
+                      </div>
+                    </details>
+                  </div>
+                  <div className="mt-2 break-words text-[10px] font-medium text-muted-foreground">{metric.category}</div>
+                  <div className="mt-1 break-words text-xs font-medium leading-snug">{metric.label}</div>
+                  <div className="mt-auto pt-2 text-lg font-semibold tabular-nums sm:text-xl" style={{ color: metric.accent }}>{metric.value}</div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
 
         {/* Controls */}
         <div className="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
