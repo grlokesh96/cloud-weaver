@@ -3,6 +3,15 @@ import { strict as assert } from "node:assert";
 import { PIPELINE_STAGES } from "./pipeline-data";
 
 describe("requested pipeline additions", () => {
+  test("shows BuildKit and Buildah with local logos in Stage 17", () => {
+    const stage = PIPELINE_STAGES.find(item => item.id === "image-build");
+    assert.equal(PIPELINE_STAGES[16]?.id, "image-build");
+    assert.deepEqual(stage?.tools.map(tool => tool.name), ["Docker", "BuildKit", "Buildah", "Podman", "GitHub Actions"]);
+    assert.equal(stage?.tools.find(tool => tool.name === "BuildKit")?.img, "/tech/buildkit.svg");
+    assert.equal(stage?.tools.find(tool => tool.name === "Buildah")?.img, "/tech/buildah.svg");
+    assert.ok(!stage?.tools.some(tool => ["Docker Buildx", "Docker BuildKit"].includes(tool.name)));
+  });
+
   test("shows the three requested image signing tools in Stage 16", () => {
     const stage = PIPELINE_STAGES[15];
     assert.equal(stage?.id, "sign");
