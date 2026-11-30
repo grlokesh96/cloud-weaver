@@ -1,7 +1,7 @@
 import type { IconType } from "react-icons";
 import azureReposLogo from "@/assets/azure-repos.svg.asset.json";
 import {
-  SiGithub, SiGitlab, SiBitbucket, SiGithubactions, SiJenkins, SiCircleci,
+  SiGithub, SiGitlab, SiBitbucket, SiGithubactions, SiJenkins, SiCircleci, SiCoderabbit,
   SiNodedotjs, SiNpm, SiYarn, SiPnpm, SiApachemaven, SiGradle, SiPython, SiGo,
   SiComposer, SiNuget, SiBazel, SiGnu, SiRust,
   SiEslint, SiPodman, SiSonarqubeserver, SiSonar, SiSnyk, SiOwasp, SiDependabot, SiRenovate, SiPrettier,
@@ -63,6 +63,7 @@ const T = {
   pr:          { name: "Pull Request",   mono: "PR", icon: GoGitPullRequest,             color: "#2088FF" },
   mr:          { name: "Merge Request",  mono: "MR", icon: GoGitMerge,    color: "#FC6D26" },
   branchProt:  { name: "Branch Protection", mono: "BP", icon: GoShieldLock,          color: "#3FB950" },
+  coderabbit:  { name: "CodeRabbit", icon: SiCoderabbit, color: "#FF570A" },
 
   ghActions:   { name: "GitHub Actions", icon: SiGithubactions,  color: "#2088FF" },
   gitlabCI:    { name: "GitLab CI",      icon: SiGitlab,         color: "#FC6D26" },
@@ -224,7 +225,7 @@ export const PIPELINE_STAGES: PipelineStage[] = [
   },
   {
     id: "branch", name: "Branch Protection", short: "Reviews & merge gates",
-    icon: GitBranch, tools: [T.branchProt, T.codeowners, T.pr, T.mr, T.github, T.gitlab],
+    icon: GitBranch, tools: [T.branchProt, T.codeowners, T.pr, T.mr, T.coderabbit],
     categories: ["Source"],
     description: "Enforce required reviews, status checks, signed commits, and CODEOWNERS on protected branches.",
     input: "Pull / merge request", output: "Approved, merge-ready change",

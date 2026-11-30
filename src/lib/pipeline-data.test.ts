@@ -3,6 +3,15 @@ import { strict as assert } from "node:assert";
 import { PIPELINE_STAGES } from "./pipeline-data";
 
 describe("requested pipeline additions", () => {
+  test("replaces GitHub and GitLab with CodeRabbit only in Branch Protection", () => {
+    const stage = PIPELINE_STAGES.find(item => item.id === "branch");
+    assert.deepEqual(stage?.tools.map(tool => tool.name), [
+      "Branch Protection", "CODEOWNERS", "Pull Request", "Merge Request", "CodeRabbit",
+    ]);
+    const source = PIPELINE_STAGES.find(item => item.id === "scm");
+    assert.deepEqual(source?.tools.slice(0, 2).map(tool => tool.name), ["GitHub", "GitLab"]);
+  });
+
   test("places Google GCR immediately after Azure ACR in Artifact Registry", () => {
     const stage = PIPELINE_STAGES.find(item => item.id === "registry");
     assert.deepEqual(stage?.tools.map(tool => tool.name), [
