@@ -3,6 +3,16 @@ import { strict as assert } from "node:assert";
 import { PIPELINE_STAGES } from "./pipeline-data";
 
 describe("requested pipeline additions", () => {
+  test("shows six Runtime Security tools in Stage 32", () => {
+    const stage = PIPELINE_STAGES[31];
+    assert.equal(stage?.id, "runtime");
+    assert.deepEqual(stage?.tools.map(tool => tool.name), ["Falco", "Tetragon", "Sysdig Secure", "Aqua Security", "Prisma Cloud", "AWS GuardDuty"]);
+    assert.ok(!stage?.tools.some(tool => tool.name === "Wiz"));
+    for (const [name, path] of [["Tetragon", "/tech/tetragon.svg"], ["Sysdig Secure", "/tech/sysdig.svg"], ["Prisma Cloud", "/tech/prisma-cloud.svg"], ["AWS GuardDuty", "/tech/aws-guardduty.svg"]]) {
+      assert.equal(stage?.tools.find(tool => tool.name === name)?.img, path);
+    }
+  });
+
   test("shows Opsgenie instead of AWS EventBridge in Stage 34", () => {
     const stage = PIPELINE_STAGES[33];
     assert.equal(stage?.id, "notify");
