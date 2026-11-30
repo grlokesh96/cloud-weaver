@@ -256,12 +256,7 @@ export function Pipeline() {
         </p>
 
         {/* Dashboard stats */}
-        <section className="mt-5" aria-labelledby="enterprise-dashboard-heading" aria-describedby="enterprise-dashboard-caption">
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 id="enterprise-dashboard-heading" className="text-lg font-semibold">Enterprise DevSecOps Dashboard</h3>
-            <span className="rounded-full border border-foreground/15 px-2 py-0.5 text-[11px] text-muted-foreground">Sample Data</span>
-          </div>
-          <p className="mt-1 text-sm text-muted-foreground">Illustrative CI/CD performance, security, software supply chain, DORA and service reliability metrics.</p>
+        <section className="mt-5" aria-label="DevSecOps metrics" aria-describedby="enterprise-dashboard-caption">
           <p id="enterprise-dashboard-caption" className="mt-1 text-xs text-muted-foreground">These metrics are demonstration values and are not connected to live production telemetry.</p>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-6">
             {PIPELINE_STATS.map(metric => {
