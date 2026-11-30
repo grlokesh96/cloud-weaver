@@ -790,6 +790,8 @@ export interface PipelineMetric {
   icon: PipelineMetricIcon;
   description: string;
   futureSource: string;
+  /** Consistent hypothetical calculation inputs and thresholds shown in the accessible tooltip. */
+  context: string[];
   accent: string;
 }
 
@@ -798,42 +800,58 @@ export const PIPELINE_STATS: PipelineMetric[] = [
   {
     "id": "pipeline-success",
     "label": "Pipeline Success",
-    "value": "99.2%",
+    "value": "96.8%",
     "category": "CI/CD",
     "icon": "CircleCheck",
     "description": "Percentage of completed pipeline runs that succeed.",
     "futureSource": "GitHub Actions",
-    "accent": "var(--color-aurora-1)"
+    "accent": "#22d3ee",
+    "context": [
+      "1,210 successful runs out of 1,250 completed runs.",
+      "Calculation: (1,210 / 1,250) × 100 = 96.8%."
+    ]
   },
   {
     "id": "execution-time",
     "label": "Execution Time",
-    "value": "12m 35s",
+    "value": "18m 42s",
     "category": "CI/CD",
     "icon": "Timer",
     "description": "Average duration of completed pipeline runs.",
     "futureSource": "GitHub Actions",
-    "accent": "var(--color-aurora-1)"
+    "accent": "#22d3ee",
+    "context": [
+      "Average duration across 1,250 completed pipeline runs.",
+      "Average: 18 minutes 42 seconds per run."
+    ]
   },
   {
     "id": "critical-cves",
     "label": "Critical CVEs",
-    "value": "0",
+    "value": "2",
     "category": "Security",
     "icon": "ShieldAlert",
     "description": "Number of unresolved critical vulnerabilities within the defined scanning scope.",
     "futureSource": "Trivy, Snyk",
-    "accent": "var(--color-aurora-3)"
+    "accent": "#fb7185",
+    "context": [
+      "Two unresolved critical vulnerabilities in the defined hypothetical scanning scope.",
+      "Warning threshold for this example: any unresolved critical CVEs (> 0)."
+    ]
   },
   {
     "id": "sbom-coverage",
     "label": "SBOM Coverage",
-    "value": "100%",
+    "value": "98.4%",
     "category": "Supply Chain Security",
     "icon": "FileCheck",
     "description": "Percentage of released artifacts with an associated SBOM.",
     "futureSource": "Syft, Dependency-Track",
-    "accent": "var(--color-aurora-3)"
+    "accent": "#4ade80",
+    "context": [
+      "492 of 500 released artifacts have an associated SBOM.",
+      "Calculation: (492 / 500) × 100 = 98.4%."
+    ]
   },
   {
     "id": "signed-artifacts",
@@ -843,47 +861,67 @@ export const PIPELINE_STATS: PipelineMetric[] = [
     "icon": "Fingerprint",
     "description": "Percentage of released artifacts with verified signatures.",
     "futureSource": "Cosign",
-    "accent": "var(--color-aurora-3)"
+    "accent": "#4ade80",
+    "context": [
+      "500 of 500 released artifacts have verified signatures.",
+      "Calculation: (500 / 500) × 100 = 100%."
+    ]
   },
   {
     "id": "policy-compliance",
     "label": "Policy Compliance",
-    "value": "98.5%",
+    "value": "97.6%",
     "category": "Governance",
     "icon": "ShieldCheck",
     "description": "Percentage of evaluated resources or artifacts passing applicable policy checks.",
     "futureSource": "Kyverno, OPA Gatekeeper",
-    "accent": "var(--color-aurora-3)"
+    "accent": "#4ade80",
+    "context": [
+      "976 of 1,000 evaluated policy checks passed.",
+      "Calculation: (976 / 1,000) × 100 = 97.6%."
+    ]
   },
   {
     "id": "deployment-frequency",
     "label": "Deployment Frequency",
-    "value": "8/day",
+    "value": "6.4/day",
     "category": "DORA",
     "icon": "Rocket",
     "description": "Average number of successful production deployments per day.",
     "futureSource": "Argo CD",
-    "accent": "var(--color-aurora-2)"
+    "accent": "#c084fc",
+    "context": [
+      "192 successful production deployments over a 30-day reporting period.",
+      "Calculation: 192 / 30 = 6.4 deployments per day."
+    ]
   },
   {
     "id": "change-failure-rate",
     "label": "Change Failure Rate",
-    "value": "2.1%",
+    "value": "4.7%",
     "category": "DORA",
     "icon": "GitPullRequest",
     "description": "Percentage of production deployments requiring remediation.",
     "futureSource": "Argo CD, incident records",
-    "accent": "var(--color-aurora-2)"
+    "accent": "#c084fc",
+    "context": [
+      "9 of 192 successful production deployments subsequently required remediation.",
+      "Calculation: (9 / 192) × 100 = 4.6875%, rounded to 4.7%."
+    ]
   },
   {
     "id": "recovery-time",
     "label": "Failed Deployment Recovery Time",
-    "value": "12 min",
+    "value": "24 min",
     "category": "DORA",
     "icon": "History",
     "description": "Time required to recover from a failed deployment.",
     "futureSource": "Argo CD, incident records",
-    "accent": "var(--color-aurora-2)"
+    "accent": "#c084fc",
+    "context": [
+      "Hypothetical average time from a failed deployment to service recovery.",
+      "Example average: 24 minutes; incident timestamps would be required for a real measurement."
+    ]
   },
   {
     "id": "availability-slo",
@@ -893,26 +931,39 @@ export const PIPELINE_STATS: PipelineMetric[] = [
     "icon": "Activity",
     "description": "Target service availability within the defined measurement window.",
     "futureSource": "Prometheus, Grafana",
-    "accent": "var(--color-aurora-1)"
+    "accent": "#22d3ee",
+    "context": [
+      "Configured availability target over a 30-day measurement window; this is not measured availability.",
+      "A time-based 99.9% SLO allows 43.2 minutes of downtime in 30 days."
+    ]
   },
   {
     "id": "error-budget",
     "label": "Error Budget Remaining",
-    "value": "92%",
+    "value": "38%",
     "category": "SRE",
     "icon": "Gauge",
     "description": "Percentage of the allowed error budget remaining.",
     "futureSource": "Prometheus, Grafana",
-    "accent": "var(--color-aurora-1)"
+    "accent": "#fbbf24",
+    "context": [
+      "99.9% time-based availability SLO over 30 days: 43.2 minutes total error budget.",
+      "Approximately 26.8 minutes consumed and 16.4 minutes remaining (38%).",
+      "Illustrative caution threshold: remaining error budget below 40%."
+    ]
   },
   {
     "id": "lead-time",
     "label": "Change Lead Time",
-    "value": "18 min",
+    "value": "2h 35m",
     "category": "DORA",
     "icon": "GitCommitHorizontal",
     "description": "Time from code commit to successful production deployment.",
     "futureSource": "GitHub Actions, Argo CD",
-    "accent": "var(--color-aurora-2)"
+    "accent": "#c084fc",
+    "context": [
+      "Hypothetical average time from code commit to successful production deployment.",
+      "Example average: 2 hours 35 minutes across measured changes."
+    ]
   }
 ];
