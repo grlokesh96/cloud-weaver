@@ -3,6 +3,15 @@ import { strict as assert } from "node:assert";
 import { PIPELINE_STAGES } from "./pipeline-data";
 
 describe("requested pipeline additions", () => {
+  test("shows four local vector icons in Stage 01 Pre-commit Validation", () => {
+    const stage = PIPELINE_STAGES[0];
+    assert.equal(stage?.id, "pre-commit");
+    assert.deepEqual(stage?.tools.map(tool => tool.name), ["pre-commit", "Husky", "Commitlint", "lint-staged"]);
+    assert.deepEqual(stage?.tools.map(tool => tool.img), [
+      "/tech/pre-commit.svg", "/tech/husky.svg", "/tech/commitlint.svg", "/tech/lint-staged.svg",
+    ]);
+  });
+
   test("shows all five Secrets & Identity Management logos in Stage 15", () => {
     const stage = PIPELINE_STAGES[14];
     assert.equal(stage?.id, "secrets-identity");
