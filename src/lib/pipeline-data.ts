@@ -18,7 +18,7 @@ import { GoShieldLock, GoPeople, GoGitPullRequest, GoGitMerge } from "react-icon
 import { TbArrowsExchange } from "react-icons/tb";
 import { GiBirdTwitter } from "react-icons/gi";
 import {
-  GitCommit, GitBranch, PlayCircle, Package, KeyRound, Sparkles,
+  GitCommit, GitBranch, PlayCircle, Package, KeyRound, Sparkles, Network,
   ShieldCheck, Boxes, FlaskConical, Hammer, FileCode2, Container,
   FileText, PenLine, Archive, GitMerge, Scale, Rocket, Bug,
   Radar, Activity, Bell, CircleDollarSign, Bot, Layers,
@@ -54,6 +54,11 @@ export interface PipelineStage {
 
 // ---------- Tool presets (reused across stages) ----------
 const T = {
+  cilium: { name: "Cilium", img: "/tech/cilium.svg", color: "#F8C517" },
+  istio: { name: "Istio", img: "/tech/istio.svg", color: "#466BB0" },
+  linkerd: { name: "Linkerd", img: "/tech/linkerd.svg", color: "#2BEDA7" },
+  hubble: { name: "Hubble", img: "/tech/hubble.svg", color: "#F8C517" },
+  calico: { name: "Calico", img: "/tech/calico.svg", color: "#F58220" },
   vault: { name: "HashiCorp Vault", mono: "V", color: "#FFD814" },
   awsSecretsManager: { name: "AWS Secrets Manager", mono: "SM", img: "/tech/aws-secrets-manager.svg", color: "#DD344C" },
   azureKeyVault: { name: "Azure Key Vault", mono: "KV", color: "#0078D4" },
@@ -385,6 +390,43 @@ export const PIPELINE_STAGES: PipelineStage[] = [
       "Automated drift detection on scheduled runs",
     ],
     commands: ["terraform init && terraform plan", "tofu plan -out=tfplan", "ansible-playbook -i inventory site.yml --check"],
+  },
+  {
+    id: "network-security-mesh", name: "Network Security & Service Mesh", short: "Secure service-to-service communication",
+    icon: Network, tools: [T.cilium, T.istio, T.linkerd, T.hubble, T.calico],
+    categories: ["Security", "Infrastructure"],
+    description: "Secure service-to-service communication, enforce network segmentation, implement zero-trust networking, enable mutual TLS, manage traffic policies and provide network-level observability across Kubernetes workloads. These are complementary capabilities or architectural alternatives, not required simultaneous installations.",
+    input: "Kubernetes workloads, network policies, service identities and traffic rules",
+    output: "Secure service communication, enforced network policies, encrypted traffic and network visibility",
+    bestPractices: [
+      "Implement zero-trust network architecture",
+      "Enforce default-deny ingress and egress network policies",
+      "Enable mutual TLS for service-to-service communication",
+      "Implement namespace and workload-level network segmentation",
+      "Enforce least-privilege network access",
+      "Apply Layer 3, Layer 4 and supported Layer 7 traffic policies",
+      "Monitor network flows and service dependencies",
+      "Detect unauthorized east-west traffic",
+      "Restrict external egress traffic",
+      "Configure traffic timeouts, retries and circuit breaking where supported",
+      "Validate network policies before production deployment",
+      "Automate network policy enforcement through GitOps",
+      "Monitor service mesh latency and resource overhead",
+      "Rotate workload identity certificates automatically",
+    ],
+    commands: [
+      "cilium status",
+      "cilium connectivity test",
+      "hubble observe --verdict DROPPED",
+      "istioctl analyze",
+      "istioctl proxy-status",
+      "linkerd check",
+      "linkerd viz stat deployments",
+      "calicoctl get networkpolicy -A",
+      "kubectl get networkpolicies -A",
+      "kubectl get peerauthentication -A",
+      "kubectl get authorizationpolicy -A",
+    ],
   },
   {
     id: "iac", name: "IaC Security", short: "Terraform policy scan",
