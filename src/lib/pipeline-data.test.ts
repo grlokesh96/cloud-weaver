@@ -3,6 +3,14 @@ import { strict as assert } from "node:assert";
 import { PIPELINE_STAGES } from "./pipeline-data";
 
 describe("requested pipeline additions", () => {
+  test("replaces CodeQL with Veracode in Stage 07 SAST", () => {
+    const stage = PIPELINE_STAGES[6];
+    assert.equal(stage?.id, "sast");
+    assert.deepEqual(stage?.tools.map(tool => tool.name), ["SonarQube", "Checkmarx One", "Semgrep", "Veracode", "Snyk Code"]);
+    assert.equal(stage?.tools.find(tool => tool.name === "Veracode")?.img, "/tech/veracode.svg");
+    assert.ok(!stage?.tools.some(tool => tool.name === "CodeQL"));
+  });
+
   test("replaces GitHub and GitLab with CodeRabbit only in Branch Protection", () => {
     const stage = PIPELINE_STAGES.find(item => item.id === "branch");
     assert.deepEqual(stage?.tools.map(tool => tool.name), [

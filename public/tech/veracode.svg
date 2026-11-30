@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 25" fill="none">
+  <defs><linearGradient id="wing" x1="20" y1="3" x2="12" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#00B9FF"/><stop offset="1" stop-color="#0065DD"/></linearGradient></defs>
+  <path fill="#FFFFFF" d="M1 3h7l8 14-4 6z"/>
+  <path fill="url(#wing)" d="M17 3h7L12 23l-4-7z"/>
+</svg>
