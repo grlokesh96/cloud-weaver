@@ -3,6 +3,15 @@ import { strict as assert } from "node:assert";
 import { PIPELINE_STAGES } from "./pipeline-data";
 
 describe("requested pipeline additions", () => {
+  test("shows the five requested release approval tools in Stage 29", () => {
+    const stage = PIPELINE_STAGES[28];
+    assert.equal(stage?.id, "release-approval");
+    assert.deepEqual(stage?.tools.map(tool => tool.name), ["GitHub Environments", "ServiceNow", "Kargo", "JFrog Artifactory", "CloudBees"]);
+    assert.ok(!stage?.tools.some(tool => ["Argo CD", "Helm", "Harness"].includes(tool.name)));
+    assert.equal(stage?.tools[2]?.img, "/tech/kargo.png");
+    assert.ok(stage?.tools.every(tool => typeof tool.icon === "function" || Boolean(tool.img)));
+  });
+
   test("shows six progressive deployment tools in Stage 30", () => {
     const stage = PIPELINE_STAGES[29];
     assert.equal(stage?.id, "prod-deploy");
