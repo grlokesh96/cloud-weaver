@@ -70,10 +70,10 @@ const T = {
   externalSecrets: { name: "External Secrets Operator", mono: "ESO", img: "/tech/external-secrets-operator.svg", color: "#326CE5" },
   spiffeSpire: { name: "SPIFFE/SPIRE", mono: "SPI", img: "/tech/spiffe.svg", color: "#00AEEF" },
 
-  preCommit: { name: "pre-commit", mono: "PC", color: "#FAB040" },
-  husky: { name: "Husky", mono: "HU", color: "#A78BFA" },
-  commitlint: { name: "Commitlint", mono: "CL", color: "#3B82F6" },
-  lintStaged: { name: "lint-staged", mono: "LS", color: "#22C55E" },
+  preCommit: { name: "pre-commit", mono: "PC", img: "/tech/pre-commit.svg", color: "#FAB040" },
+  husky: { name: "Husky", mono: "HU", img: "/tech/husky.svg", color: "#A78BFA" },
+  commitlint: { name: "Commitlint", mono: "CL", img: "/tech/commitlint.svg", color: "#3B82F6" },
+  lintStaged: { name: "lint-staged", mono: "LS", img: "/tech/lint-staged.svg", color: "#22C55E" },
 
   github:      { name: "GitHub",         icon: SiGithub,         color: "#f0f6fc" },
   gitlab:      { name: "GitLab",         icon: SiGitlab,         color: "#FC6D26" },
