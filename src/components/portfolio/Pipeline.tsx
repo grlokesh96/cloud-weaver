@@ -257,7 +257,7 @@ export function Pipeline() {
 
         {/* Dashboard stats */}
         <section className="mt-5" aria-label="DevSecOps metrics" aria-describedby="enterprise-dashboard-caption">
-          <p id="enterprise-dashboard-caption" className="mt-1 text-xs text-muted-foreground">These metrics are demonstration values and are not connected to live production telemetry.</p>
+          <p id="enterprise-dashboard-caption" className="mt-1 text-xs text-muted-foreground">Illustrative enterprise metrics · 30-day reporting window · Not connected to live telemetry.</p>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-6">
             {PIPELINE_STATS.map(metric => {
               const MetricIcon = metricIcons[metric.icon];
@@ -269,8 +269,16 @@ export function Pipeline() {
                       <summary aria-label={`Definition of ${metric.label}`} className="cursor-pointer list-none rounded p-1 text-muted-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
                         <Info aria-hidden className="h-4 w-4" />
                       </summary>
-                      <div className="absolute right-0 top-full z-20 w-40 max-w-[40vw] rounded-lg border border-foreground/15 bg-background p-2 text-xs text-foreground shadow-lg">
-                        {metric.description}
+                      <div className="absolute right-0 top-full z-20 w-60 max-w-[min(75vw,18rem)] rounded-lg border border-foreground/15 bg-background p-3 text-xs leading-relaxed text-foreground shadow-lg">
+                        <p className="font-semibold">{metric.label}</p>
+                        <p className="mt-1 text-muted-foreground">{metric.description}</p>
+                        <ul className="mt-2 list-disc space-y-1 pl-4 text-muted-foreground">
+                          {metric.context.map(line => <li key={line}>{line}</li>)}
+                        </ul>
+                        <p className="mt-2 border-t border-foreground/10 pt-2 text-muted-foreground">
+                          Potential source: {metric.futureSource}
+                        </p>
+                        <p className="mt-1 text-muted-foreground">Hypothetical scenario · not live telemetry</p>
                       </div>
                     </details>
                   </div>
