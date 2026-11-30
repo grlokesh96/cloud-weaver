@@ -4,7 +4,7 @@ import {
   SiNodedotjs, SiNpm, SiYarn, SiPnpm, SiApachemaven, SiGradle, SiPython, SiGo,
   SiComposer, SiNuget, SiBazel, SiGnu, SiRust,
   SiEslint, SiPodman, SiSonarqubeserver, SiSonar, SiSnyk, SiOwasp, SiDependabot, SiRenovate, SiPrettier,
-  SiApachejmeter, SiJest, SiPostman, SiDocker, SiTerraform, SiHelm, SiArgo,
+  SiApachejmeter, SiJest, SiPostman, SiDocker, SiTerraform, SiHelm, SiArgo, SiFlux,
   SiKubernetes, SiJfrog, SiTrivy, SiSpdx, SiHashicorp, SiAnsible, SiPulumi,
   SiPrometheus, SiGrafana, SiOpentelemetry, SiDatadog, SiDynatrace, SiFluentbit,
   SiDash0,
@@ -194,6 +194,8 @@ const T = {
   harbor:      { name: "Harbor",         mono: "HB", img: "/tech/harbor.svg", color: "#60B932" },
 
   helm:        { name: "Helm",           icon: SiHelm,           color: "#5B8DEF" },
+  flux: { name: "Flux CD", icon: SiFlux, color: "#5970EE" },
+  flagger: { name: "Flagger", mono: "FL", img: "/tech/flagger.svg", color: "#3B82F6" },
   argocd:      { name: "Argo CD",        icon: SiArgo,           color: "#EF7B4D" },
   gitRepo:     { name: "Git Repo",       icon: FaGitAlt,         color: "#F05133" },
 
@@ -551,7 +553,7 @@ export const PIPELINE_STAGES: PipelineStage[] = [
   },
   {
     id: "prod-deploy", name: "Production & Progressive Deployment", short: "Controlled rollout and rollback",
-    icon: Rocket, tools: [T.k8s, T.argoRollouts, T.argocd, T.helm, T.harness],
+    icon: Rocket, tools: [T.argocd, T.argoRollouts, T.helm, T.flux, T.flagger, T.harness],
     categories: ["CD", "GitOps", "Cloud"],
     description: "Deploy the approved, policy-verified image digest through rolling, canary or blue-green strategies with health checks, SLO-based analysis, controlled traffic shifting and automated rollback.",
     input: "Approved production GitOps revision and verified image digest",
