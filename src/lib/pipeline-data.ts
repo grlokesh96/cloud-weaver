@@ -154,6 +154,8 @@ const T = {
   syft:        { name: "Syft",           mono: "SY", img: "/tech/syft.svg",             color: "#7C3AED" },
   cyclonedx:   { name: "CycloneDX",      mono: "CDX", img: "/tech/cyclonedx.svg",            color: "#FF6C37" },
   spdx:        { name: "SPDX",           icon: SiSpdx,           color: "#4398CC" },
+  cdxgen:      { name: "cdxgen", mono: "CDXG", img: "/tech/cdxgen.svg", color: "#FF6C37" },
+  depTrack:    { name: "Dependency-Track", mono: "DT", img: "/tech/dependency-track.svg", color: "#0085CA" },
 
   cosign:      { name: "Cosign",         mono: "CO", img: "/tech/cosign.svg", color: "#3B82F6" },
   sigstore:    { name: "Sigstore",       mono: "SS", img: "/tech/sigstore.svg", color: "#2E86AB" },
@@ -351,10 +353,10 @@ export const PIPELINE_STAGES: PipelineStage[] = [
   },
   {
     id: "sbom", name: "SBOM", short: "Software bill of materials",
-    icon: FileText, tools: [T.syft, T.cyclonedx, T.spdx],
+    icon: FileText, tools: [T.syft, T.cyclonedx, T.cdxgen, T.depTrack],
     categories: ["Security"],
-    description: "Produce a signed SBOM alongside every artifact for supply-chain audit.",
-    input: "Artifact", output: "SBOM (SPDX / CycloneDX)",
+    description: "Generate CycloneDX SBOMs for artifacts and source dependencies, then ingest them into Dependency-Track for ongoing vulnerability and policy analysis.",
+    input: "Artifact", output: "SBOM & Vulnerability Audit (CycloneDX / Dependency-Track)",
     bestPractices: ["Attach to release", "Store in registry", "Diff between releases"],
     commands: ["syft app:sha -o cyclonedx-json > sbom.json"],
   },
