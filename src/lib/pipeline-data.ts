@@ -103,6 +103,7 @@ const T = {
   sonar:       { name: "SonarQube",      icon: SiSonarqubeserver, color: "#4E9BCD" },
   semgrep:     { name: "Semgrep",        img: "/tech/semgrep.svg",   color: "#6366F1" },
   codeql:      { name: "CodeQL",         icon: SiGithub,         color: "#2088FF" },
+  veracode:    { name: "Veracode", mono: "VC", img: "/tech/veracode.svg", color: "#00B9FF" },
   snykCode:    { name: "Snyk Code",      icon: SiSnyk,           color: "#8F8CE8" },
 
   owaspDC:     { name: "OWASP DC",       icon: SiOwasp,          color: "#F26522" },
@@ -269,7 +270,7 @@ export const PIPELINE_STAGES: PipelineStage[] = [
   },
   {
     id: "sast", name: "SAST", short: "Static app security testing",
-    icon: ShieldCheck, tools: [T.sonar, T.checkmarx, T.semgrep, T.codeql, T.snykCode],
+    icon: ShieldCheck, tools: [T.sonar, T.checkmarx, T.semgrep, T.veracode, T.snykCode],
     categories: ["Security"],
     description: "Deep static analysis for injection, auth, crypto, and CWE-tagged weaknesses.",
     input: "Source", output: "SARIF + PR annotations",
