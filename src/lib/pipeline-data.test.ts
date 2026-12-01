@@ -16,6 +16,20 @@ function stageIndex(id: string) {
 }
 
 describe("requested pipeline additions", () => {
+  test("places GitGuardian immediately after TruffleHog in Secret Scanning with its static logo", () => {
+    const stage = stageById("secrets");
+    const names = stage.tools.map(tool => tool.name);
+    assert.equal(stageIndex("secrets"), 4);
+    assert.ok(names.includes("TruffleHog"));
+    assert.equal(names.indexOf("GitGuardian"), names.indexOf("TruffleHog") + 1);
+    assert.equal(names.filter(name => name === "GitGuardian").length, 1);
+    assert.equal(stage.tools.find(tool => tool.name === "GitGuardian")?.img, "/tech/gitguardian.svg");
+    const logo = readFileSync(new URL("../../public/tech/gitguardian.svg", import.meta.url), "utf8");
+    assert.match(logo, /<svg\b/);
+    assert.match(logo, /viewBox="-6 0 60 60"/);
+    assert.match(logo, /fill="#F7FAFF"/);
+  });
+
   test("shows six performance testing tools", () => {
     const stage = stageById("performance");
     assert.deepEqual(stage?.tools.map(tool => tool.name), ["Grafana k6", "JMeter", "Locust", "Gatling", "Artillery", "BlazeMeter"]);
