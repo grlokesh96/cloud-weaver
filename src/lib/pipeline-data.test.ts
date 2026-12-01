@@ -101,9 +101,14 @@ describe("requested pipeline additions", () => {
 
   test("shows BuildKit and Buildah with local logos", () => {
     const stage = stageById("image-build");
-    assert.deepEqual(stage?.tools.map(tool => tool.name), ["Docker", "BuildKit", "Buildah", "Podman", "GitHub Actions"]);
+    assert.deepEqual(stage?.tools.map(tool => tool.name), ["Docker", "BuildKit", "Buildah", "Podman", "Buildpacks", "Jib"]);
     assert.equal(stage?.tools.find(tool => tool.name === "BuildKit")?.img, "/tech/buildkit.svg");
     assert.equal(stage?.tools.find(tool => tool.name === "Buildah")?.img, "/tech/buildah.svg");
+    assert.equal(stage?.tools.find(tool => tool.name === "Buildpacks")?.img, "/tech/buildpacks.svg");
+    assert.equal(stage?.tools.find(tool => tool.name === "Jib")?.img, "/tech/jib.png");
+    assert.ok(!stage?.tools.some(tool => tool.name === "GitHub Actions"));
+    assert.match(readFileSync(new URL("../../public/tech/buildpacks.svg", import.meta.url), "utf8"), /<svg\b/);
+    assert.equal(readFileSync(new URL("../../public/tech/jib.png", import.meta.url)).subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
     assert.ok(!stage?.tools.some(tool => ["Docker Buildx", "Docker BuildKit"].includes(tool.name)));
   });
 
