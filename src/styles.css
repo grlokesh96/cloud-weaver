@@ -66,6 +66,9 @@
   --aurora-3: oklch(0.72 0.2 160); /* mint */
   --brand: oklch(0.78 0.17 195);
   --brand-2: oklch(0.68 0.22 300);
+  --pipeline-ambient-cyan: #06b6d4;
+  --pipeline-ambient-indigo: #6366f1;
+  --pipeline-ambient-background: radial-gradient(ellipse 65% 55% at 50% 25%, var(--pipeline-ambient-cyan) 0%, var(--pipeline-ambient-indigo) 45%, transparent 75%);
   /* Pipeline logos retain brand hue with a readable dark-surface lightness. */
   --pipeline-logo-surface: var(--secondary);
   --pipeline-logo-border: color-mix(in oklab, var(--foreground) 18%, transparent);
@@ -76,6 +79,10 @@
 
 .dark {
   color-scheme: dark;
+}
+
+.pipeline-ambient {
+  background: var(--pipeline-ambient-background);
 }
 
 /* Fixed tiles wrap without shrinking; mobile marks get more inspection space. */

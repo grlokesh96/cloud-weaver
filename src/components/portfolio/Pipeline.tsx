@@ -228,10 +228,9 @@ export function Pipeline() {
       aria-describedby="pipeline-desc"
       className="section-shell"
     >
-      {/* aurora backdrop */}
+      {/* ambient cyan/indigo backdrop */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute left-1/2 top-10 h-[420px] w-[900px] -translate-x-1/2 rounded-full opacity-30 blur-3xl"
-             style={{ background: "conic-gradient(from 90deg, var(--color-aurora-1), var(--color-aurora-2), var(--color-aurora-3), var(--color-aurora-1))" }} />
+        <div className="pipeline-ambient absolute left-1/2 top-0 h-[460px] w-[1000px] -translate-x-1/2 rounded-full opacity-15 blur-3xl" />
       </div>
 
       {/* Screen-reader live region for simulator state */}
