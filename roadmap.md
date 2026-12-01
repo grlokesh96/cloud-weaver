@@ -30,3 +30,11 @@
 - [x] Add Spacelift after Ansible with its official mascot mark stored at public/tech/spacelift.svg.
 - [x] Remove the OpenTofu and CloudFormation tiles and their unused presets.
 - [x] Update and run the pipeline test; verify tiles, drawer, and layout on desktop and mobile.
+
+## Stage 28 CI and deployment alignment
+
+- [x] Replace stale stage offsets and totals with stable ID lookups, preserving current tool data.
+- [x] Run both test entry points with zero failures.
+- [x] Verify tracked Artillery asset and the six-tool stage on desktop and mobile.
+- [x] Confirm preview build health; save verified fixes on the current main branch.
+- [ ] User action required: Publish → Publish changes to update the live site; Git sync status must be checked in Project Settings → Git.
