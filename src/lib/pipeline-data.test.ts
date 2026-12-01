@@ -113,6 +113,7 @@ describe("requested pipeline additions", () => {
     const tools = stage?.tools.filter(tool => tool.name === "Black Duck") ?? [];
     assert.equal(tools.length, 1);
     assert.equal(tools[0]?.img, "/tech/blackduck.svg");
+    assert.equal(tools[0]?.color, "#9A73B8");
   });
 
   test("shows dependency managers and automated dependency updates", () => {

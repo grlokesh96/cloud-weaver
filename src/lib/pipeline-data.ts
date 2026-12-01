@@ -132,7 +132,7 @@ const T = {
   owaspDC:     { name: "OWASP DC",       icon: SiOwasp,          color: "#F26522" },
   snyk:        { name: "Snyk",           icon: SiSnyk,           color: "#8F8CE8" },
   dependabot:  { name: "Dependabot",     icon: SiDependabot,     color: "#42AEE8" },
-  blackduck:   { name: "Black Duck", mono: "BD", img: "/tech/blackduck.svg", color: "#FFC20E" },
+  blackduck:   { name: "Black Duck", mono: "BD", img: "/tech/blackduck.svg", color: "#9A73B8" },
   renovate:    { name: "Renovate", icon: SiRenovate, color: "#1A1F6C" },
 
   k6: { name: "Grafana k6", icon: SiK6, color: "#7D64FF" },
