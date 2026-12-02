@@ -144,7 +144,7 @@ describe("requested pipeline additions", () => {
 
   test("includes Veracode alongside CodeQL SAST", () => {
     const stage = stageById("sast");
-    assert.deepEqual(stage?.tools.map(tool => tool.name), ["SonarQube", "Checkmarx One", "CodeQL", "Semgrep", "Veracode", "Snyk Code"]);
+    assert.deepEqual(stage?.tools.map(tool => tool.name), ["SonarQube", "Checkmarx One", "CodeQL", "Semgrep", "Veracode"]);
     assert.equal(stage?.tools.find(tool => tool.name === "Veracode")?.img, "/tech/veracode.svg");
   });
 
