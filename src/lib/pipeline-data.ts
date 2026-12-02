@@ -489,7 +489,7 @@ export const PIPELINE_STAGES: PipelineStage[] = [
   },
   {
     id: "provenance", name: "Supply Chain Security & Provenance", short: "Attest trusted build origins",
-    icon: ShieldCheck, tools: [T.cosignSigstore, T.sigstore, T.ghActions, T.gitlabCI, T.notation],
+    icon: ShieldCheck, tools: [T.cosignSigstore, T.ghActions, T.gitlabCI],
     categories: ["Security", "Containers"],
     description: "Produce verifiable build provenance bound to the immutable registry image digest, recording the trusted source, builder and workflow identity before artifact promotion.",
     input: "Registry image digest, source revision and build metadata",

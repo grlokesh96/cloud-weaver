@@ -118,6 +118,13 @@ describe("requested pipeline additions", () => {
     assert.deepEqual(stage?.tools.map(tool => tool.img), ["/tech/cosign.svg", "/tech/notation.svg", "/tech/aws-signer.svg"]);
   });
 
+  test("drops Sigstore and Notation from Supply Chain Security & Provenance", () => {
+    const stage = stageById("provenance");
+    assert.deepEqual(stage?.tools.map(tool => tool.name), [
+      "Cosign (Sigstore)", "GitHub Actions", "GitLab CI",
+    ]);
+  });
+
   test("shows the requested SBOM tools", () => {
     const stage = stageById("sbom");
     assert.deepEqual(stage?.tools.map(tool => tool.name), ["Syft", "CycloneDX", "cdxgen", "Dependency-Track"]);
