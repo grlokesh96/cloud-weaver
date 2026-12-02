@@ -567,7 +567,7 @@ export const PIPELINE_STAGES: PipelineStage[] = [
   },
   {
     id: "prod-deploy", name: "Production & Progressive Deployment", short: "Controlled rollout and rollback",
-    icon: Rocket, tools: [T.argocd, T.argoRollouts, T.helm, T.flux, T.flagger, T.harness],
+    icon: Rocket, tools: [T.argocd, T.argoRollouts, T.helm, T.flux, T.harness],
     categories: ["CD", "GitOps", "Cloud"],
     description: "Deploy the approved, policy-verified image digest through rolling, canary or blue-green strategies with health checks, SLO-based analysis, controlled traffic shifting and automated rollback.",
     input: "Approved production GitOps revision and verified image digest",

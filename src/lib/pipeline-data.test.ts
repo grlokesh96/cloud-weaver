@@ -53,12 +53,12 @@ describe("requested pipeline additions", () => {
     assert.ok(stage?.tools.every(tool => typeof tool.icon === "function" || Boolean(tool.img)));
   });
 
-  test("shows six progressive deployment tools", () => {
+  test("removes Flagger from progressive deployment while preserving the other five tools", () => {
     const stage = stageById("prod-deploy");
-    assert.deepEqual(stage?.tools.map(tool => tool.name), ["Argo CD", "Argo Rollouts", "Helm", "Flux CD", "Flagger", "Harness"]);
+    assert.deepEqual(stage?.tools.map(tool => tool.name), ["Argo CD", "Argo Rollouts", "Helm", "Flux CD", "Harness"]);
     assert.ok(!stage?.tools.some(tool => tool.name === "Kubernetes"));
     assert.equal(typeof stage?.tools[3]?.icon, "function");
-    assert.equal(stage?.tools[4]?.img, "/tech/flagger.svg");
+    assert.equal(stage?.tools[4]?.img, "/tech/harness.svg");
   });
 
   test("shows six Runtime Security tools", () => {
