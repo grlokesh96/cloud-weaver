@@ -157,6 +157,13 @@ describe("requested pipeline additions", () => {
     assert.deepEqual(source?.tools.slice(0, 2).map(tool => tool.name), ["GitHub", "GitLab"]);
   });
 
+  test("places Azure Repos third and Bitbucket last in Source Control", () => {
+    const stage = stageById("scm");
+    assert.deepEqual(stage?.tools.map(tool => tool.name), [
+      "GitHub", "GitLab", "Azure Repos", "Bitbucket",
+    ]);
+  });
+
   test("places Google Artifact Registry immediately after Azure ACR", () => {
     const stage = stageById("registry");
     assert.deepEqual(stage?.tools.map(tool => tool.name), [

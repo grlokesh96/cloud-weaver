@@ -278,7 +278,7 @@ export const PIPELINE_STAGES: PipelineStage[] = [
   },
 {
     id: "scm", name: "Source Control", short: "Commit & push code",
-    icon: GitCommit, tools: [T.github, T.gitlab, T.bitbucket, T.azRepos],
+    icon: GitCommit, tools: [T.github, T.gitlab, T.azRepos, T.bitbucket],
     categories: ["Source"],
     description: "Engineer authors code locally, signs commits, and pushes to a feature branch on the SCM.",
     input: "Local changes", output: "Signed commit on remote branch",
