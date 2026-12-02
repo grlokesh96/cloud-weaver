@@ -193,6 +193,9 @@ const T = {
   cosignSigstore: { name: "Cosign (Sigstore)", mono: "CS", img: "/tech/cosign.svg", color: "#3B82F6" },
   notation:      { name: "Notation", mono: "NT", img: "/tech/notation.svg", color: "#F59E0B" },
   awsSigner:     { name: "AWS Signer", mono: "SGN", img: "/tech/aws-signer.svg", color: "#E7157B" },
+  slsa:          { name: "SLSA", img: "/tech/slsa.svg", color: "#FF6740" },
+  inToto:        { name: "in-toto", img: "/tech/in-toto.svg", color: "#0089DD" },
+  ghAttestations: { name: "GitHub Artifact Attestations", icon: SiGithub, color: "#f0f6fc" },
 
   ecr:         { name: "Amazon ECR",     mono: "ECR", img: "/tech/aws-ecr.svg", color: "#FF9900" },
   dockerHub:   { name: "Docker Hub",     icon: SiDocker,         color: "#2496ED" },
@@ -489,7 +492,7 @@ export const PIPELINE_STAGES: PipelineStage[] = [
   },
   {
     id: "provenance", name: "Supply Chain Security & Provenance", short: "Attest trusted build origins",
-    icon: ShieldCheck, tools: [T.cosignSigstore, T.ghActions, T.gitlabCI],
+    icon: ShieldCheck, tools: [T.slsa, T.inToto, T.ghAttestations],
     categories: ["Security", "Containers"],
     description: "Produce verifiable build provenance bound to the immutable registry image digest, recording the trusted source, builder and workflow identity before artifact promotion.",
     input: "Registry image digest, source revision and build metadata",

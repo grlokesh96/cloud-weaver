@@ -16,6 +16,7 @@
 - Pipeline tool tiles share sizing and contrast tokens in global CSS for both stage cards and detail drawers, so mobile visibility fixes apply consistently without changing individual brand assets.
 - Keep stage order, numbering, filters, and simulator totals derived from PIPELINE_STAGES so additions stay consistent across the pipeline.
 - Serve the Google GCR logo from its explicit static public SVG path for deployment portability; retain the old CDN pointer outside public for earlier deployments that still reference it.
+- Serve supply-chain project logos from static `/tech/` copies with retained asset pointers; use the official GitHub mark for Artifact Attestations, which has no separate product logo.
 
 - Locate pipeline stages by stable IDs in tests and derive total uniqueness from the stage collection, so stage additions do not invalidate unrelated assertions.
 - Use `npm test` or `bun test` for the shared Bun test suite; the npm script delegates to Bun so CI uses the same runner.

@@ -118,11 +118,13 @@ describe("requested pipeline additions", () => {
     assert.deepEqual(stage?.tools.map(tool => tool.img), ["/tech/cosign.svg", "/tech/notation.svg", "/tech/aws-signer.svg"]);
   });
 
-  test("drops Sigstore and Notation from Supply Chain Security & Provenance", () => {
+  test("replaces supply-chain tools with SLSA, in-toto and GitHub Artifact Attestations", () => {
     const stage = stageById("provenance");
     assert.deepEqual(stage?.tools.map(tool => tool.name), [
-      "Cosign (Sigstore)", "GitHub Actions", "GitLab CI",
+      "SLSA", "in-toto", "GitHub Artifact Attestations",
     ]);
+    assert.deepEqual(stage.tools.slice(0, 2).map(tool => tool.img), ["/tech/slsa.svg", "/tech/in-toto.svg"]);
+    assert.equal(typeof stage.tools[2]?.icon, "function");
   });
 
   test("shows the requested SBOM tools", () => {

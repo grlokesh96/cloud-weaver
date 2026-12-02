@@ -1,5 +1,10 @@
 # Pipeline additions
 
+## Supply-chain tool replacement
+
+- [x] Replace the selected stage tools with SLSA, in-toto, and GitHub Artifact Attestations using official logos.
+- [x] Run pipeline tests and verify the stage and drawer on desktop and mobile.
+
 - [x] Add official local logos for the requested tools; reuse the official PagerDuty brand icon.
 - [x] Insert FinOps after IaC Security and AIOps after Notifications; derive stage counts dynamically.
 - [x] Test stage ordering and categories; verify logos, filters, drawers, and simulator on desktop and mobile.
