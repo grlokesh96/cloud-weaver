@@ -1,5 +1,17 @@
 import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
-import { HiDownload, HiExclamationCircle, HiExternalLink, HiRefresh } from "react-icons/hi";
+import {
+  HiDocumentText,
+  HiDownload,
+  HiExclamationCircle,
+  HiExternalLink,
+  HiRefresh,
+} from "react-icons/hi";
+import {
+  RESUME_FILE_SIZE_BYTES,
+  RESUME_UPDATED_LABEL,
+  formatFileSize,
+} from "@/lib/resume";
+import { MOBILE_VIEWPORT_QUERY, isMobileViewport } from "@/lib/mobile-viewport";
 
 type PdfComponents = {
   Document: ComponentType<any>;
@@ -15,6 +27,24 @@ type ResumeViewerProps = {
   onDownload: () => void;
   className?: string;
 };
+
+/**
+ * Phone-sized detection. `null` until the browser has been measured, so the
+ * server render and the first client render stay identical (no hydration flash).
+ */
+function useIsMobile(): boolean | null {
+  const [isMobile, setIsMobile] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const query = window.matchMedia(MOBILE_VIEWPORT_QUERY);
+    const apply = () => setIsMobile(query.matches);
+    apply();
+    query.addEventListener("change", apply);
+    return () => query.removeEventListener("change", apply);
+  }, []);
+
+  return isMobile;
+}
 
 async function assertPdfIsAvailable(fileUrl: string, signal: AbortSignal) {
   const response = await fetch(fileUrl, { cache: "no-store", signal });
@@ -101,7 +131,79 @@ function FallbackState({
   );
 }
 
-export function ResumeViewer({ fileUrl, openUrl, onDownload, className = "" }: ResumeViewerProps) {
+/**
+ * Phones get one-tap actions plus the browser's own PDF viewer instead of
+ * full-resolution canvas pages, which is what made the old preview slow or
+ * blank on mobile browsers.
+ */
+function MobileResumeCard({
+  fileUrl,
+  downloadFilename,
+  onDownload,
+}: {
+  fileUrl: string;
+  downloadFilename: string;
+  onDownload: () => void;
+}) {
+  return (
+    <div className="flex flex-col gap-4 p-3 sm:p-4">
+      <div className="rounded-2xl border border-foreground/10 bg-background p-4 shadow-2xl">
+        <div className="flex items-start gap-3">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-primary/25 bg-primary/10 text-primary">
+            <HiDocumentText size={22} aria-hidden />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-semibold text-foreground">{downloadFilename}</p>
+            <p className="mt-1 text-xs leading-5 text-muted-foreground">
+              {formatFileSize(RESUME_FILE_SIZE_BYTES)} · Updated {RESUME_UPDATED_LABEL}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-4 flex flex-col gap-2">
+          <a
+            href={fileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground shadow-[0_0_28px_-8px_var(--color-primary)] transition-transform active:scale-[0.98]"
+          >
+            <HiExternalLink aria-hidden /> Open Fullscreen PDF
+          </a>
+          <button
+            type="button"
+            onClick={onDownload}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-foreground/15 bg-foreground/5 px-4 py-3 text-sm font-medium text-foreground transition-transform active:scale-[0.98] hover:bg-foreground/10"
+          >
+            <HiDownload aria-hidden /> Download Resume
+          </button>
+        </div>
+
+        <p className="mt-3 text-center text-[11px] leading-5 text-muted-foreground">
+          Fullscreen opens your browser&apos;s built-in PDF reader — pinch to zoom, swipe between pages.
+        </p>
+      </div>
+
+      <div className="overflow-hidden rounded-2xl border border-foreground/10 bg-background">
+        <object
+          data={fileUrl}
+          type="application/pdf"
+          aria-label="Resume PDF preview"
+          className="h-[60vh] min-h-[380px] w-full"
+        >
+          <iframe src={fileUrl} title="Resume PDF preview" className="h-[60vh] min-h-[380px] w-full" />
+        </object>
+      </div>
+    </div>
+  );
+}
+
+export function ResumeViewer({
+  fileUrl,
+  openUrl,
+  downloadFilename,
+  onDownload,
+  className = "",
+}: ResumeViewerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [components, setComponents] = useState<PdfComponents | null>(null);
   const [status, setStatus] = useState<ViewerStatus>("checking");
@@ -109,6 +211,7 @@ export function ResumeViewer({ fileUrl, openUrl, onDownload, className = "" }: R
   const [numPages, setNumPages] = useState(0);
   const [retryKey, setRetryKey] = useState(0);
   const [containerWidth, setContainerWidth] = useState(0);
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     const element = containerRef.current;
@@ -123,6 +226,15 @@ export function ResumeViewer({ fileUrl, openUrl, onDownload, className = "" }: R
   }, []);
 
   useEffect(() => {
+    if (isMobile === null) return;
+
+    // Phones never load the worker or draw canvas pages.
+    if (isMobile) {
+      setError("");
+      setStatus("ready");
+      return;
+    }
+
     let active = true;
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 10000);
@@ -166,7 +278,7 @@ export function ResumeViewer({ fileUrl, openUrl, onDownload, className = "" }: R
       window.clearTimeout(timeout);
       controller.abort();
     };
-  }, [fileUrl, retryKey]);
+  }, [fileUrl, retryKey, isMobile]);
 
   const pageWidth = useMemo(() => {
     const available = containerWidth ? containerWidth - 32 : 760;
@@ -176,6 +288,14 @@ export function ResumeViewer({ fileUrl, openUrl, onDownload, className = "" }: R
   const retry = () => setRetryKey(key => key + 1);
   const Document = components?.Document;
   const Page = components?.Page;
+
+  if (isMobile === true) {
+    return (
+      <div className={`overflow-y-auto bg-foreground/5 ${className}`} aria-label="Resume PDF viewer">
+        <MobileResumeCard fileUrl={fileUrl} downloadFilename={downloadFilename} onDownload={onDownload} />
+      </div>
+    );
+  }
 
   return (
     <div
