@@ -131,7 +131,7 @@ export function Nav() {
               exit={{ opacity: 0, y: -8 }}
               className="section-container mt-2 px-4 md:hidden"
             >
-              <div className="glass-strong flex flex-col rounded-2xl p-2">
+              <div className="glass-strong flex max-h-[calc(100dvh-5rem)] flex-col overflow-y-auto overscroll-contain rounded-2xl p-2">
                 {NAV_LINKS.map(l => (
                   <a
                     key={l.href}
