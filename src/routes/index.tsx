@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -634,13 +634,14 @@ function ResumeSection() {
                 </dl>
 
                 <div className="mt-6 flex flex-wrap gap-2">
-                  <a
-                    href={RESUME_VIEWER_URL}
+                  <Link
+                    to={RESUME_VIEWER_URL}
+                    preload="intent"
                     className="glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium hover:bg-foreground/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                     aria-label="Preview resume in embedded PDF viewer"
                   >
                     <HiOutlineExternalLink aria-hidden /> Preview Resume
-                  </a>
+                  </Link>
                   <button
                     type="button"
                     onClick={handleDownload}

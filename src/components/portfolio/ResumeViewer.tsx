@@ -27,11 +27,6 @@ async function assertPdfIsAvailable(fileUrl: string, signal: AbortSignal) {
     throw new Error(`The resume PDF could not be loaded (${response.status}).`);
   }
 
-  const contentType = response.headers.get("content-type")?.toLowerCase() ?? "";
-  if (!contentType.includes("application/pdf")) {
-    throw new Error("The resume is not being served with the application/pdf MIME type.");
-  }
-
   const bytes = await response.arrayBuffer();
   const signature = new TextDecoder().decode(new Uint8Array(bytes.slice(0, 5)));
   if (!signature.startsWith("%PDF-")) {
@@ -50,22 +45,32 @@ function LoadingState({ label }: { label: string }) {
 
 function FallbackState({
   message,
+  fileUrl,
   openUrl,
   onDownload,
   onRetry,
 }: {
   message: string;
+  fileUrl: string;
   openUrl: string;
   onDownload: () => void;
   onRetry: () => void;
 }) {
   return (
-    <div className="flex min-h-[360px] flex-col items-center justify-center gap-5 p-6 text-center sm:min-h-[520px]">
+    <div className="flex min-h-[360px] flex-col items-center justify-center gap-5 p-4 text-center sm:min-h-[520px] sm:p-6">
+      <object
+        data={fileUrl}
+        type="application/pdf"
+        aria-label="Resume PDF"
+        className="h-[60vh] min-h-[360px] w-full rounded-lg border border-foreground/10 bg-background"
+      >
+        <iframe src={fileUrl} title="Resume PDF" className="h-full min-h-[360px] w-full rounded-lg" />
+      </object>
       <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/25 bg-primary/10 text-primary">
         <HiExclamationCircle size={28} aria-hidden />
       </div>
       <div className="max-w-md">
-        <h2 className="text-xl font-semibold text-foreground">Resume preview is unavailable</h2>
+        <h2 className="text-xl font-semibold text-foreground">Showing the basic resume viewer</h2>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">{message}</p>
       </div>
       <div className="flex flex-wrap items-center justify-center gap-2">
@@ -135,10 +140,7 @@ export function ResumeViewer({ fileUrl, openUrl, onDownload, className = "" }: R
           assertPdfIsAvailable(fileUrl, controller.signal),
         ]);
 
-        pdfModule.pdfjs.GlobalWorkerOptions.workerSrc = new URL(
-          "pdfjs-dist/build/pdf.worker.min.mjs",
-          import.meta.url,
-        ).toString();
+        pdfModule.pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfModule.pdfjs.version}/build/pdf.worker.min.mjs`;
 
         if (!active) return;
         setComponents({ Document: pdfModule.Document, Page: pdfModule.Page });
@@ -188,6 +190,7 @@ export function ResumeViewer({ fileUrl, openUrl, onDownload, className = "" }: R
       {status === "error" && (
         <FallbackState
           message={error || "Your browser does not support this embedded PDF viewer."}
+          fileUrl={fileUrl}
           openUrl={openUrl}
           onDownload={onDownload}
           onRetry={retry}
@@ -216,6 +219,10 @@ export function ResumeViewer({ fileUrl, openUrl, onDownload, className = "" }: R
               width={pageWidth}
               renderAnnotationLayer
               renderTextLayer
+              onRenderError={(err: Error) => {
+                setError(err?.message || "This device could not draw the resume preview.");
+                setStatus("error");
+              }}
               loading={<LoadingState label={`Rendering page ${index + 1}…`} />}
               className="overflow-hidden rounded-lg border border-foreground/10 bg-background shadow-2xl"
             />
