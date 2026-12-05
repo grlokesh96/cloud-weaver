@@ -195,12 +195,19 @@ describe("requested pipeline additions", () => {
     assert.equal(logo, "/tech/google-artifact-registry.svg");
   });
 
-  test("replaces Trivy and Grype with DefectDojo in Vulnerability Management & VEX", () => {
+  test("shows DefectDojo, Dependency-Track, Amazon Inspector and vexctl in Vulnerability Management & VEX", () => {
     const stage = stageById("vex");
-    assert.deepEqual(stage?.tools.map(tool => tool.name), ["DefectDojo", "Dependency-Track", "Snyk", "OWASP DC"]);
-    assert.ok(!stage?.tools.some(tool => ["Trivy", "Grype"].includes(tool.name)));
-    const tool = stage?.tools.find(item => item.name === "DefectDojo");
-    assert.equal(tool?.img, "/tech/defectdojo.svg");
+    assert.deepEqual(stage?.tools.map(tool => tool.name), ["DefectDojo", "Dependency-Track", "Amazon Inspector", "vexctl"]);
+    assert.ok(!stage?.tools.some(tool => ["Trivy", "Grype", "Snyk", "OWASP DC"].includes(tool.name)));
+    assert.equal(stage?.tools.find(tool => tool.name === "DefectDojo")?.img, "/tech/defectdojo.svg");
+    assert.equal(stage?.tools.find(tool => tool.name === "Amazon Inspector")?.img, "/tech/amazon-inspector.svg");
+    assert.equal(stage?.tools.find(tool => tool.name === "vexctl")?.img, "/tech/chainguard.svg");
+    const inspector = readFileSync(new URL("../../public/tech/amazon-inspector.svg", import.meta.url), "utf8");
+    assert.match(inspector, /<svg\b/);
+    assert.match(inspector, /Arch_Amazon-Inspector_48/);
+    const chainguard = readFileSync(new URL("../../public/tech/chainguard.svg", import.meta.url), "utf8");
+    assert.match(chainguard, /<svg\b/);
+    assert.match(chainguard, /fill="#F8F6FE"/);
     const logo = readFileSync(new URL("../../public/tech/defectdojo.svg", import.meta.url), "utf8");
     assert.match(logo, /<svg\b/);
     assert.match(logo, /fill="#ff6b35"/);

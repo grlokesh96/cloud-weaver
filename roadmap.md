@@ -36,6 +36,11 @@
 - [x] Remove the OpenTofu and CloudFormation tiles and their unused presets.
 - [x] Update and run the pipeline test; verify tiles, drawer, and layout on desktop and mobile.
 
+## Stage 20 vulnerability management swap
+
+- [x] Replace the two selected tiles with Amazon Inspector and vexctl; give vexctl Chainguard's brand mark.
+- [x] Update and run the pipeline test; verify tiles, drawer, and layout on desktop and mobile.
+
 ## Stage 28 CI and deployment alignment
 
 - [x] Replace stale stage offsets and totals with stable ID lookups, preserving current tool data.

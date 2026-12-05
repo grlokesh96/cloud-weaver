@@ -187,6 +187,8 @@ const T = {
   spdx:        { name: "SPDX",           icon: SiSpdx,           color: "#4398CC" },
   cdxgen:      { name: "cdxgen", mono: "CDXG", img: "/tech/cdxgen.svg", color: "#FF6C37" },
   depTrack:    { name: "Dependency-Track", mono: "DT", img: "/tech/dependency-track.svg", color: "#0085CA" },
+  amazonInspector: { name: "Amazon Inspector", mono: "AI", img: "/tech/amazon-inspector.svg", color: "#DD344C" },
+  vexctl:      { name: "vexctl",           mono: "VX", img: "/tech/chainguard.svg", color: "#F8F6FE" },
 
   cosign:      { name: "Cosign",         mono: "CO", img: "/tech/cosign.svg", color: "#3B82F6" },
   sigstore:    { name: "Sigstore",       mono: "SS", img: "/tech/sigstore.svg", color: "#2E86AB" },
@@ -475,13 +477,13 @@ export const PIPELINE_STAGES: PipelineStage[] = [
   },
   {
     id: "vex", name: "Vulnerability Management & VEX", short: "Prioritize actionable vulnerabilities",
-    icon: Radar, tools: [T.defectdojo, T.depTrack, T.snyk, T.owaspDC],
+    icon: Radar, tools: [T.defectdojo, T.depTrack, T.amazonInspector, T.vexctl],
     categories: ["Security", "Containers"],
     description: "Correlate image and dependency findings with SBOMs, exploitability, EPSS, exposure and business criticality. Record justified VEX statements to distinguish affected from not-affected components without hiding findings.",
     input: "SBOM, CVEs, scan findings and runtime exposure evidence",
     output: "Risk-ranked findings, remediation decisions and VEX records",
     bestPractices: ["Validate VEX assertions against documented evidence", "Prioritize exploitable and internet-exposed vulnerabilities", "Track exception expiry and accountable owners", "Reevaluate on new exploit intelligence", "Block releases on defined risk policy rather than CVSS alone"],
-    commands: ["curl -X POST $DD_URL/api/v2/reimport-scan/ -H 'Authorization: Token $DD_TOKEN' -F 'file=@vulnerabilities.json' -F 'scan_type=Generic JSON Importer'", "curl -X GET '$DD_URL/api/v2/findings/?severity=Critical&verified=true' -H 'Authorization: Token $DD_TOKEN'"],
+    commands: ["curl -X POST $DD_URL/api/v2/reimport-scan/ -H 'Authorization: Token $DD_TOKEN' -F 'file=@vulnerabilities.json' -F 'scan_type=Generic JSON Importer'", "vexctl create --product=\"app:1.0.0\" --vuln=\"CVE-2024-0001\" --status=\"not_affected\" --justification=\"code_not_reachable\"", "curl -X GET '$DD_URL/api/v2/findings/?severity=Critical&verified=true' -H 'Authorization: Token $DD_TOKEN'"],
   },
 {
     id: "registry", name: "Artifact Registry", short: "Publish signed image",
