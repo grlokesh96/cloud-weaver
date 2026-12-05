@@ -201,6 +201,7 @@ const T = {
   dockerHub:   { name: "Docker Hub",     icon: SiDocker,         color: "#2496ED" },
   ghPackages:  { name: "GitHub Packages", mono: "GP", img: "/tech/github-packages.svg", color: "#f0f6fc" },
   jfrog:       { name: "JFrog",          icon: SiJfrog,          color: "#41BF47" },
+  codeartifact: { name: "AWS CodeArtifact", mono: "CA", img: "/tech/aws-codeartifact.svg", color: "#C925D1" },
   harbor:      { name: "Harbor",         mono: "HB", img: "/tech/harbor.svg", color: "#60B932" },
 
   helm:        { name: "Helm",           icon: SiHelm,           color: "#5B8DEF" },
@@ -483,7 +484,7 @@ export const PIPELINE_STAGES: PipelineStage[] = [
   },
 {
     id: "registry", name: "Artifact Registry", short: "Publish signed image",
-    icon: Archive, tools: [T.ecr, T.acr, T.gcr, T.dockerHub, T.ghPackages, T.jfrog, T.harbor],
+    icon: Archive, tools: [T.ecr, T.acr, T.gcr, T.dockerHub, T.ghPackages, T.jfrog, T.codeartifact, T.harbor],
     categories: ["Cloud", "Containers"],
     description: "Publish the scanned candidate image with an immutable digest to a trusted registry; attach signatures and provenance after publication.",
     input: "Scanned candidate image", output: "Registry reference",

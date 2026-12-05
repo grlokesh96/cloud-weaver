@@ -176,8 +176,16 @@ describe("requested pipeline additions", () => {
   test("places Google Artifact Registry immediately after Azure ACR", () => {
     const stage = stageById("registry");
     assert.deepEqual(stage?.tools.map(tool => tool.name), [
-      "Amazon ECR", "Azure ACR", "Google Artifact Registry", "Docker Hub", "GitHub Packages", "JFrog", "Harbor",
+      "Amazon ECR", "Azure ACR", "Google Artifact Registry", "Docker Hub", "GitHub Packages", "JFrog", "AWS CodeArtifact", "Harbor",
     ]);
+  });
+
+  test("places AWS CodeArtifact immediately after JFrog with its static logo", () => {
+    const tools = stageById("registry").tools;
+    const index = tools.findIndex(t => t.name === "AWS CodeArtifact");
+    assert.ok(index > 0, "AWS CodeArtifact tile is missing");
+    assert.equal(tools[index - 1].name, "JFrog");
+    assert.equal(tools[index].img, "/tech/aws-codeartifact.svg");
   });
   test("gives Google Artifact Registry its static logo", () => {
     const tool = stageById("registry").tools.find(t => t.name === "Google Artifact Registry");
