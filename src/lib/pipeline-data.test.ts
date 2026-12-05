@@ -195,6 +195,17 @@ describe("requested pipeline additions", () => {
     assert.equal(logo, "/tech/google-artifact-registry.svg");
   });
 
+  test("replaces Trivy and Grype with DefectDojo in Vulnerability Management & VEX", () => {
+    const stage = stageById("vex");
+    assert.deepEqual(stage?.tools.map(tool => tool.name), ["DefectDojo", "Dependency-Track", "Snyk", "OWASP DC"]);
+    assert.ok(!stage?.tools.some(tool => ["Trivy", "Grype"].includes(tool.name)));
+    const tool = stage?.tools.find(item => item.name === "DefectDojo");
+    assert.equal(tool?.img, "/tech/defectdojo.svg");
+    const logo = readFileSync(new URL("../../public/tech/defectdojo.svg", import.meta.url), "utf8");
+    assert.match(logo, /<svg\b/);
+    assert.match(logo, /fill="#ff6b35"/);
+  });
+
   test("has nonempty stages with unique identifiers", () => {
     assert.ok(PIPELINE_STAGES.length > 0);
     assert.equal(new Set(PIPELINE_STAGES.map(stage => stage.id)).size, PIPELINE_STAGES.length);

@@ -178,6 +178,7 @@ const T = {
 
   trivy:       { name: "Trivy",          icon: SiTrivy,          color: "#5B8CFF" },
   grype:       { name: "Grype",          mono: "GR", img: "/tech/grype.png", color: "#FF6A00" },
+  defectdojo:  { name: "DefectDojo",     mono: "DD", img: "/tech/defectdojo.svg", color: "#FF6B35" },
   dockerScout: { name: "Docker Scout",   mono: "DS", img: "/tech/docker-scout.png", color: "#7FE0C3" },
   snykCont:    { name: "Snyk Container", icon: SiSnyk,           color: "#8F8CE8" },
 
@@ -474,13 +475,13 @@ export const PIPELINE_STAGES: PipelineStage[] = [
   },
   {
     id: "vex", name: "Vulnerability Management & VEX", short: "Prioritize actionable vulnerabilities",
-    icon: Radar, tools: [T.trivy, T.grype, T.depTrack, T.snyk, T.owaspDC],
+    icon: Radar, tools: [T.defectdojo, T.depTrack, T.snyk, T.owaspDC],
     categories: ["Security", "Containers"],
     description: "Correlate image and dependency findings with SBOMs, exploitability, EPSS, exposure and business criticality. Record justified VEX statements to distinguish affected from not-affected components without hiding findings.",
     input: "SBOM, CVEs, scan findings and runtime exposure evidence",
     output: "Risk-ranked findings, remediation decisions and VEX records",
     bestPractices: ["Validate VEX assertions against documented evidence", "Prioritize exploitable and internet-exposed vulnerabilities", "Track exception expiry and accountable owners", "Reevaluate on new exploit intelligence", "Block releases on defined risk policy rather than CVSS alone"],
-    commands: ["grype app:commit-sha -o json > vulnerabilities.json", "trivy image --format json -o trivy-report.json app:commit-sha"],
+    commands: ["curl -X POST $DD_URL/api/v2/reimport-scan/ -H 'Authorization: Token $DD_TOKEN' -F 'file=@vulnerabilities.json' -F 'scan_type=Generic JSON Importer'", "curl -X GET '$DD_URL/api/v2/findings/?severity=Critical&verified=true' -H 'Authorization: Token $DD_TOKEN'"],
   },
 {
     id: "registry", name: "Artifact Registry", short: "Publish signed image",
