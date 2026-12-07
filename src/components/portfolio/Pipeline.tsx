@@ -115,6 +115,12 @@ export function Pipeline() {
   const runStage = (i: number, isRetry = false) => {
     const stage = PIPELINE_STAGES[i];
     setStatuses(prev => ({ ...prev, [stage.id]: isRetry ? "retrying" : "running" }));
+    if (!isRetry) {
+      cardRefs.current[i]?.scrollIntoView({
+        behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ? "auto" : "smooth",
+        block: "center",
+      });
+    }
     timerRef.current = window.setTimeout(() => {
       const attempts = (retryRef.current[stage.id] ?? 0) + (isRetry ? 0 : 1);
       retryRef.current[stage.id] = attempts;
@@ -423,7 +429,7 @@ export function Pipeline() {
                 animate={{ opacity: dim ? 0.25 : 1, scale: dim ? 0.98 : 1 }}
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.25 }}
-                className={`glass group relative flex flex-col overflow-hidden rounded-xl border text-left transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background ${d.card} ${s.ring} ${s.glow}`}
+                className={`glass group relative flex scroll-mt-24 flex-col overflow-hidden rounded-xl border text-left transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background ${d.card} ${s.ring} ${s.glow}`}
               >
 
                 {/* animated gradient border on running */}
