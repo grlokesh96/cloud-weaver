@@ -2,7 +2,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { CircleCheck, Timer, ShieldAlert, FileCheck, Fingerprint, ShieldCheck, Rocket, GitPullRequest, History, Activity, Gauge, GitCommitHorizontal, Workflow, Layers, Shield } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { HiOutlineX, HiOutlinePlay, HiOutlinePause, HiOutlineRefresh, HiCheck, HiX } from "react-icons/hi";
+import { stageMatchesQuery, toolMatches } from "@/lib/pipeline-search";
+import { HiOutlineX, HiOutlineSearch, HiOutlinePlay, HiOutlinePause, HiOutlineRefresh, HiCheck, HiX } from "react-icons/hi";
 
 import {
   PIPELINE_STAGES, PIPELINE_TOOL_COUNT, PIPELINE_FILTERS, PIPELINE_STATS,
@@ -23,7 +24,7 @@ const statusStyle: Record<Status, { ring: string; dot: string; label: string; gl
 };
 
 /** Official brand logo tile — SVG when available, monogram fallback with brand color. */
-function LogoTile({ tool, size = 30 }: { tool: Tool; size?: number }) {
+function LogoTile({ tool, size = 30, highlight }: { tool: Tool; size?: number; highlight?: "match" | "dim" }) {
   const Icon = tool.icon;
   const tileStyle = {
     "--pipeline-logo-size": `${size}px`,
@@ -36,7 +37,7 @@ function LogoTile({ tool, size = 30 }: { tool: Tool; size?: number }) {
       title={tool.name}
       role="img"
       aria-label={tool.name}
-      className="pipeline-logo-tile group/logo relative grid shrink-0 place-items-center rounded-lg border transition-colors"
+      className={`pipeline-logo-tile group/logo relative grid shrink-0 place-items-center rounded-lg border transition-all ${highlight === "match" ? "ring-2 ring-cyan-400 shadow-[0_0_16px_rgba(34,211,238,0.4)]" : highlight === "dim" ? "opacity-40" : ""}`}
       style={tileStyle}
     >
       {/* brand-color glow on hover */}
@@ -61,6 +62,7 @@ type Density = "compact" | "comfortable";
 
 export function Pipeline() {
   const [filter, setFilter] = useState<(typeof PIPELINE_FILTERS)[number]>("All");
+  const [query, setQuery] = useState("");
   const [active, setActive] = useState<PipelineStage | null>(null);
   const [density, setDensity] = useState<Density>("compact");
   const [statuses, setStatuses] = useState<Record<string, Status>>(
@@ -102,8 +104,11 @@ export function Pipeline() {
         catText: "text-[9.5px] px-1.5 py-0.5",
       };
 
+  const searching = query.trim().length > 0;
   const matchesFilter = (s: PipelineStage) =>
-    filter === "All" || s.categories.includes(filter as StageCategory);
+    (filter === "All" || s.categories.includes(filter as StageCategory)) && stageMatchesQuery(s, query);
+  const visibleCount = PIPELINE_STAGES.filter(matchesFilter).length;
+  const uniqueToolCount = new Set(PIPELINE_STAGES.flatMap(s => s.tools.map(t => t.name))).size;
 
   const clearTimer = () => {
     if (timerRef.current !== null) {
@@ -297,7 +302,39 @@ export function Pipeline() {
         </section>
 
         {/* Controls */}
-        <div className="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-6">
+          <div className="relative w-full max-w-xl">
+            <HiOutlineSearch aria-hidden className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <input
+              type="search"
+              value={query}
+              onChange={e => setQuery(e.target.value)}
+              onKeyDown={e => { e.stopPropagation(); if (e.key === "Escape") setQuery(""); }}
+              placeholder={`Search ${Math.floor(uniqueToolCount / 10) * 10}+ tools (e.g. Terraform, Argo CD, DefectDojo, Cilium)...`}
+              aria-label="Search pipeline tools and stages"
+              className="w-full rounded-full border border-foreground/10 bg-foreground/[0.04] py-2.5 pl-9 pr-10 text-sm text-foreground placeholder:text-muted-foreground/70 outline-hidden transition-colors focus:border-cyan-400/60 focus:bg-foreground/[0.06] [&::-webkit-search-cancel-button]:hidden"
+            />
+            {searching && (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                aria-label="Clear search"
+                className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:bg-foreground/10 hover:text-foreground"
+              >
+                <HiOutlineX className="h-4 w-4" aria-hidden />
+              </button>
+            )}
+          </div>
+          {searching && visibleCount === 0 && (
+            <div className="mt-3 flex flex-wrap items-center gap-3 rounded-xl border border-foreground/10 bg-foreground/[0.03] px-4 py-3 text-sm text-muted-foreground">
+              <span className="min-w-0">No tools matching “{query.trim()}” found</span>
+              <button type="button" onClick={() => setQuery("")} className="rounded-full border border-cyan-400/40 px-3 py-1 text-xs font-medium text-foreground hover:bg-cyan-400/10">
+                Clear search
+              </button>
+            </div>
+          )}
+        </div>
+        <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-col gap-2">
             <div
               className="flex flex-wrap gap-2"
@@ -335,9 +372,11 @@ export function Pipeline() {
               })}
             </div>
             <p className="text-[11px] text-muted-foreground" role="status" aria-live="polite">
-              {filter === "All"
+              {searching
+                ? `Found in ${visibleCount} of ${PIPELINE_STAGES.length} stages — others dimmed`
+                : filter === "All"
                 ? `Showing all ${PIPELINE_STAGES.length} stages`
-                : `Showing ${PIPELINE_STAGES.filter(s => s.categories.includes(filter as StageCategory)).length} of ${PIPELINE_STAGES.length} stages — others dimmed`}
+                : `Showing ${visibleCount} of ${PIPELINE_STAGES.length} stages — others dimmed`}
             </p>
           </div>
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:flex" role="toolbar" aria-label="Pipeline simulator controls">
@@ -477,7 +516,7 @@ export function Pipeline() {
                 {/* official logos */}
                 <div className="mt-2.5 flex flex-wrap items-center gap-2 sm:gap-1.5">
                   {stage.tools.map(t => (
-                    <LogoTile key={`${stage.id}-${t.name}`} tool={t} size={d.logoSize} />
+                    <LogoTile key={`${stage.id}-${t.name}`} tool={t} size={d.logoSize} {...(searching && !dim ? { highlight: toolMatches(t, query) ? "match" as const : "dim" as const } : {})} />
                   ))}
                 </div>
 
