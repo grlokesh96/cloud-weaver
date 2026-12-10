@@ -104,7 +104,7 @@ export const EXPERIENCE: Experience[] = [
       "Built and maintained CI/CD pipeline for 40+ microservices using GitHub Actions and Argo CD, improving release velocity.",
       "Integrated SonarQube, Trivy, SAST, dependency, and container scanning into pipelines, strengthening application security.",
       "Containerized application services using Docker multi-stage builds, reducing image sizes by 60% and improving build efficiency.",
-      "Provisioned AWS infrastructure across EC2, S3, VPC, and IAM using Terraform, accelerating infrastructure delivery by 80%.",
+      "Provisioned Azure infrastructure across AKS, Virtual Machines, VNet, Blob Storage, and RBAC using Terraform, reducing infrastructure provisioning time by 80%.",
       "Deployed and operated microservices on Kubernetes, standardizing application delivery with reusable Helm charts across environments.",
     ],
   },
